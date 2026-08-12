@@ -24,7 +24,7 @@
         </button>
 
         <!-- Logo ESAN con Arbolito -->
-        <a href="{{ url_for('index') }}" class="brand-link" title="Ir al inicio - ESAN Lost & Found">
+        <a href="{{ url_for('landing') }}" class="brand-link" title="Ir al inicio - ESAN Lost & Found">
           <div class="logo-tree-icon">
             <!-- Ícono de arbolito pino / pino de navidad ESAN -->
             <svg viewBox="0 0 24 24">
@@ -40,6 +40,24 @@
 
       <!-- Header Right Actions -->
       <div class="header-right-icons">
+        {% if request.endpoint == 'landing' %}
+          <a href="{{ url_for('index') }}" class="header-nav-btn" title="Ver reportes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="header-nav-btn-label">Reportes</span>
+          </a>
+        {% else %}
+          <a href="{{ url_for('landing') }}" class="header-nav-btn" title="Volver al inicio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span class="header-nav-btn-label">Inicio</span>
+          </a>
+        {% endif %}
       </div>
 
     </div>
@@ -73,7 +91,7 @@
       <div class="drawer-section-label">Navegación</div>
       <nav class="drawer-nav-list">
         <!-- 1. Inicio -->
-        <a href="{{ url_for('index') }}" class="drawer-nav-item {% if request.endpoint == 'index' and (not current_tab or current_tab == 'todos') %}active{% endif %}">
+        <a href="{{ url_for('landing') }}" class="drawer-nav-item {% if request.endpoint == 'landing' %}active{% endif %}">
           <div class="drawer-icon-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -84,7 +102,7 @@
         </a>
 
         <!-- 2. Reportes -->
-        <a href="{{ url_for('index') }}" class="drawer-nav-item {% if current_tab in ('perdidos', 'encontrados') %}active{% endif %}">
+        <a href="{{ url_for('index') }}" class="drawer-nav-item {% if request.endpoint == 'index' %}active{% endif %}">
           <div class="drawer-icon-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -402,5 +420,6 @@
       });
     });
   </script>
+  {% block extra_scripts %}{% endblock %}
 </body>
 </html>

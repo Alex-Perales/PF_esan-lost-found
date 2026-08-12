@@ -273,8 +273,14 @@ def init_db():
 
 
 
-# RUTA 1: Feed Principal
+# RUTA 1: Landing / Inicio
 @app.route('/')
+def landing():
+    return render_template('landing.html')
+
+
+# RUTA 1.5: Feed de Reportes
+@app.route('/reportes')
 def index():
     db = get_db()
     cursor = db.cursor()

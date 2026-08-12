@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}ESAN Lost & Found - Inicio{% endblock %}
+
+{% block content %}
+<div class="landing-page">
+
+  <!-- HERO -->
+  <section class="landing-hero" style="background-image: url('{{ url_for('static', filename='hero-bg.jpg') }}');">
+    <div class="landing-hero-inner">
+      <div class="landing-hero-logo">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2L4 12H7L3 17H8L7 22H17L16 17H21L17 12H20L12 2Z" />
+        </svg>
+      </div>
+      <h1 class="landing-hero-title">Encuentra lo que perdiste, ayuda a otros a encontrar lo suyo</h1>
+      <p class="landing-hero-subtitle">La plataforma comunitaria de objetos perdidos y encontrados de la Universidad ESAN.</p>
+      <div class="landing-hero-actions">
+        <a href="{{ url_for('index') }}" class="landing-btn landing-btn-primary">Ver reportes</a>
+        <a href="{{ url_for('new_report') }}" class="landing-btn landing-btn-secondary">Publicar reporte</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="landing-section">
+    <h2 class="landing-section-title">¿Cómo funciona?</h2>
+    <div class="landing-steps">
+      <div class="landing-step">
+        <div class="landing-step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+        </div>
+        <h3>1. Repórtalo</h3>
+        <p>Publica el objeto que perdiste o encontraste con una foto y su ubicación.</p>
+      </div>
+      <div class="landing-step">
+        <div class="landing-step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <h3>2. La comunidad lo busca</h3>
+        <p>Estudiantes y personal comentan con pistas para ayudar a encontrarlo.</p>
+      </div>
+      <div class="landing-step">
+        <div class="landing-step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        <h3>3. Recupéralo</h3>
+        <p>Coordina la entrega y marca el reporte como resuelto.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS RÁPIDAS -->
+  <section class="landing-section">
+    <h2 class="landing-section-title">Categorías rápidas</h2>
+    <div class="landing-chips-carousel">
+      <button type="button" class="chips-nav-btn chips-nav-prev" aria-label="Ver categorías anteriores">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="landing-chips" id="landing-chips-track">
+      <a href="{{ url_for('index', category='Mochilas') }}" class="landing-chip">
+        <span class="landing-chip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8V6a6 6 0 0 1 12 0v2"></path>
+            <rect x="4" y="8" width="16" height="13" rx="2"></rect>
+            <line x1="9" y1="13" x2="15" y2="13"></line>
+          </svg>
+        </span>
+        <span>Mochilas</span>
+      </a>
+      <a href="{{ url_for('index', category='Electrónica') }}" class="landing-chip">
+        <span class="landing-chip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 11 14 9 22 21 10 13 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span>Electrónica</span>
+      </a>
+      <a href="{{ url_for('index', category='Documentos') }}" class="landing-chip">
+        <span class="landing-chip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+        </span>
+        <span>Documentos</span>
+      </a>
+      <a href="{{ url_for('index', category='Llaves') }}" class="landing-chip">
+        <span class="landing-chip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="15" r="4"></circle>
+            <path d="M10.65 12.35L20 3"></path>
+            <path d="M17 6l3 3"></path>
+            <path d="M14 9l3 3"></path>
+          </svg>
+        </span>
+        <span>Llaves</span>
+      </a>
+      <a href="{{ url_for('index', category='Accesorios') }}" class="landing-chip">
+        <span class="landing-chip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41L13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+        </span>
+        <span>Accesorios</span>
+      </a>
+      <a href="{{ url_for('index', category='Varios') }}" class="landing-chip">
+        <span class="landing-chip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+        </span>
+        <span>Varios</span>
+      </a>
+      </div>
+      <button type="button" class="chips-nav-btn chips-nav-next" aria-label="Ver más categorías">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const track = document.getElementById('landing-chips-track');
+    const prevBtn = document.querySelector('.chips-nav-prev');
+    const nextBtn = document.querySelector('.chips-nav-next');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    const scrollStep = () => track.clientWidth * 0.6;
+    prevBtn.addEventListener('click', () => track.scrollBy({ left: -scrollStep(), behavior: 'smooth' }));
+    nextBtn.addEventListener('click', () => track.scrollBy({ left: scrollStep(), behavior: 'smooth' }));
+  });
+</script>
+{% endblock %}
