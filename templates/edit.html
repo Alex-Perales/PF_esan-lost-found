@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Reporte - {{ report.item_name }}{% endblock %}
+
+{% block content %}
+<div class="form-container-card">
+
+  <div style="margin-bottom: 1.25rem;">
+    <a href="{{ url_for('report_detail', report_id=report.id) }}" class="back-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Volver al detalle del reporte
+    </a>
+  </div>
+
+  <h1 class="form-title">Editar Reporte</h1>
+  <p class="form-subtitle">
+    Modifica la información de tu publicación. Recuerda ingresar tu nombre de autor original (<strong>{{ report.author_name }}</strong>) para confirmar la edición.
+  </p>
+
+  <form action="{{ url_for('edit_report', report_id=report.id) }}" method="POST" enctype="multipart/form-data">
+
+    <!-- Confirmación Obligatoria de Autor -->
+    <div class="form-group" style="background: #FFF1F2; padding: 1rem; border-radius: 8px; border: 1px solid #FCA5A5;">
+      <label class="form-label" for="confirm_author_name" style="color: var(--esan-dark-red);">
+        Confirmar Nombre de Autor <span class="required-star">*</span>
+      </label>
+      <input 
+        type="text" 
+        name="confirm_author_name" 
+        id="confirm_author_name" 
+        class="form-input" 
+        placeholder="Escribe exactamente: {{ report.author_name }}" 
+        value="{{ request.args.get('author_confirm', '') }}"
+        required
+      >
+      <span style="font-size: 0.78rem; color: #7F1D1D; margin-top: 0.2rem; display: block;">
+        Solo el autor original ({{ report.author_name }}) está autorizado para guardar cambios.
+      </span>
+    </div>
+
+    <!-- Nombre del Objeto -->
+    <div class="form-group">
+      <label class="form-label" for="item_name">
+        Nombre del Objeto <span class="required-star">*</span>
+      </label>
+      <input 
+        type="text" 
+        name="item_name" 
+        id="item_name" 
+        class="form-input" 
+        value="{{ report.item_name }}"
+        required
+      >
+    </div>
+
+    <!-- Fila 2: Estado y Categoría -->
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label" for="status">
+          Estado del Objeto <span class="required-star">*</span>
+        </label>
+        <select name="status" id="status" class="form-select" required>
+          <option value="PERDIDO" {% if report.status == 'PERDIDO' %}selected{% endif %}>PERDIDO</option>
+          <option value="ENCONTRADO" {% if report.status == 'ENCONTRADO' %}selected{% endif %}>ENCONTRADO</option>
+          <option value="RESUELTO" {% if report.status == 'RESUELTO' %}selected{% endif %}>RESUELTO</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="category">Categoría</label>
+        <select name="category" id="category" class="form-select">
+          <option value="Electrónica" {% if report.category == 'Electrónica' %}selected{% endif %}>Electrónica / Cuerdas / Cargadores</option>
+          <option value="Mochilas" {% if report.category == 'Mochilas' %}selected{% endif %}>Mochilas / Bolsos / Maletines</option>
+          <option value="Documentos" {% if report.category == 'Documentos' %}selected{% endif %}>Documentos / Carnets / Billeteras</option>
+          <option value="Llaves" {% if report.category == 'Llaves' %}selected{% endif %}>Llaves / Llaveros</option>
+          <option value="Accesorios" {% if report.category == 'Accesorios' %}selected{% endif %}>Accesorios / Tomatodos / Prendas</option>
+          <option value="Varios" {% if report.category == 'Varios' %}selected{% endif %}>Varios / Otros</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Ubicación -->
+    <div class="form-group">
+      <label class="form-label" for="location">
+        Ubicación en el Campus ESAN <span class="required-star">*</span>
+      </label>
+      <input 
+        type="text" 
+        name="location" 
+        id="location" 
+        class="form-input" 
+        value="{{ report.location }}"
+        required
+      >
+    </div>
+
+    <!-- Descripción Detallada -->
+    <div class="form-group">
+      <label class="form-label" for="description">
+        Descripción del Objeto <span class="required-star">*</span>
+      </label>
+      <textarea 
+        name="description" 
+        id="description" 
+        class="form-textarea" 
+        style="min-height: 120px;" 
+        required
+      >{{ report.description }}</textarea>
+    </div>
+
+    <!-- Cambiar Imagen -->
+    <div class="form-group">
+      <label class="form-label" for="image">
+        Actualizar Fotografía (Opcional)
+      </label>
+      {% if report.image_filename %}
+        <div style="margin-bottom: 0.5rem; font-size: 0.82rem; color: var(--text-secondary);">
+          Imagen actual registrada: <strong>{{ report.image_filename }}</strong>
+        </div>
+      {% endif %}
+      <input 
+        type="file" 
+        name="image" 
+        id="image" 
+        class="form-input" 
+        accept="image/png, image/jpeg, image/webp"
+      >
+      <span style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">
+        Si seleccionas una nueva imagen, reemplazará a la foto actual.
+      </span>
+    </div>
+
+    <div style="margin-top: 1.75rem;">
+      <button type="submit" class="btn-submit-form">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        Guardar Cambios
+      </button>
+    </div>
+
+  </form>
+
+</div>
+{% endblock %}

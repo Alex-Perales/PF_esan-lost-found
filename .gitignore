@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+esan_lost_found.db
+.DS_Store
+*.log

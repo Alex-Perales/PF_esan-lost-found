@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ESAN Lost & Found - Objetos Perdidos y Encontrados{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌲</text></svg>">
+</head>
+<body>
+
+  <!-- HEADER INSTITUCIONAL ESAN -->
+  <header class="header">
+    <div class="header-container">
+      
+      <div class="header-left-group">
+        <!-- Ícono de Menú Hamburguesa (A la izquierda, antes del logo ESAN pino) -->
+        <button type="button" id="btn-toggle-menu" class="header-icon-btn" aria-label="Menú principal" title="Abrir menú de navegación">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <!-- Logo ESAN con Arbolito -->
+        <a href="{{ url_for('index') }}" class="brand-link" title="Ir al inicio - ESAN Lost & Found">
+          <div class="logo-tree-icon">
+            <!-- Ícono de arbolito pino / pino de navidad ESAN -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2L4 12H7L3 17H8L7 22H17L16 17H21L17 12H20L12 2Z" />
+            </svg>
+          </div>
+          <div class="brand-text-container">
+            <span class="brand-title">ESAN</span>
+            <span class="brand-subtitle">Lost & Found</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Header Right Actions -->
+      <div class="header-right-icons">
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MENÚ DESPLEGABLE LATERAL (SIDE DRAWER) -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="side-drawer" class="side-drawer">
+    <!-- Encabezado del Menú Lateral -->
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <div class="drawer-logo-circle">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L4 12H7L3 17H8L7 22H17L16 17H21L17 12H20L12 2Z" fill="#C8102E"/>
+          </svg>
+        </div>
+        <div class="drawer-brand-text">
+          <span class="drawer-brand-title">ESAN</span>
+          <span class="drawer-brand-sub">Lost & Found</span>
+        </div>
+      </div>
+      <button type="button" id="btn-close-drawer" class="drawer-close-btn" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-inner">
+      <div class="drawer-section-label">Navegación</div>
+      <nav class="drawer-nav-list">
+        <!-- 1. Inicio -->
+        <a href="{{ url_for('index') }}" class="drawer-nav-item {% if request.endpoint == 'index' and (not current_tab or current_tab == 'todos') %}active{% endif %}">
+          <div class="drawer-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <span class="drawer-label-text">Inicio</span>
+        </a>
+
+        <!-- 2. Reportes -->
+        <a href="{{ url_for('index') }}" class="drawer-nav-item {% if current_tab in ('perdidos', 'encontrados') %}active{% endif %}">
+          <div class="drawer-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+          <span class="drawer-label-text">Reportes</span>
+        </a>
+      </nav>
+
+      <div class="drawer-section-label" style="margin-top: 1.25rem;">Gestión</div>
+      <nav class="drawer-nav-list">
+        <!-- 3. Publicar reporte -->
+        <a href="{{ url_for('new_report') }}" class="drawer-nav-item {% if request.endpoint == 'new_report' %}active{% endif %}">
+          <div class="drawer-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect>
+              <line x1="12" y1="8" x2="12" y2="16"></line>
+              <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+          </div>
+          <span class="drawer-label-text">Publicar reporte</span>
+        </a>
+
+        <!-- 4. Mis reportes -->
+        <a href="{{ url_for('my_reports') }}" class="drawer-nav-item {% if request.endpoint == 'my_reports' or current_tab == 'mis_reportes' %}active{% endif %}">
+          <div class="drawer-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <line x1="10" y1="9" x2="8" y2="9"></line>
+            </svg>
+          </div>
+          <span class="drawer-label-text">Mis reportes</span>
+        </a>
+
+        <!-- 5. Guardados -->
+        <a href="{{ url_for('saved_reports') }}" class="drawer-nav-item {% if request.endpoint == 'saved_reports' or current_tab == 'guardados' %}active{% endif %}">
+          <div class="drawer-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <span class="drawer-label-text">Guardados</span>
+        </a>
+
+        <!-- 6. Notificaciones -->
+        <a href="{{ url_for('notifications') }}" class="drawer-nav-item {% if request.endpoint == 'notifications' or current_tab == 'notificaciones' %}active{% endif %}">
+          <div class="drawer-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </div>
+          <span class="drawer-label-text">Notificaciones</span>
+          <span class="drawer-red-badge">2</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Pie del Menú -->
+    <div class="drawer-footer">
+      <div class="drawer-footer-badge">
+        <span class="status-dot-green"></span>
+        <span>Plataforma Oficial ESAN</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MENSAJES FLASH -->
+  <div class="flash-messages">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">
+            {% if category == 'success' %}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            {% elif category == 'error' %}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            {% else %}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            {% endif %}
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0.4rem;">
+      <p style="font-weight: 700; color: #FFFFFF;">Universidad ESAN - Plataforma Comunitaria Lost & Found</p>
+      <p style="color: rgba(255, 255, 255, 0.85);">Servicio exclusivo para alumnos, profesores y personal administrativo del campus ESAN.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Manejo de Despliegue de Menú Lateral (Side Drawer)
+      const menuBtn = document.getElementById('btn-toggle-menu');
+      const drawer = document.getElementById('side-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+
+      function toggleDrawer(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        if (!drawer || !backdrop) return;
+        const isOpen = drawer.classList.contains('is-open');
+        if (isOpen) {
+          drawer.classList.remove('is-open');
+          backdrop.classList.remove('is-open');
+          document.body.style.overflow = '';
+        } else {
+          drawer.classList.add('is-open');
+          backdrop.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      function closeDrawer() {
+        if (drawer && backdrop) {
+          drawer.classList.remove('is-open');
+          backdrop.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+      }
+
+      const closeBtn = document.getElementById('btn-close-drawer');
+
+      if (menuBtn) menuBtn.addEventListener('click', toggleDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      // Manejo de despliegue de comentarios y foco al responder por tarjeta
+      document.querySelectorAll('.toggle-comments-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const targetId = btn.getAttribute('data-target');
+          if (!targetId) return;
+          const commentsBox = document.getElementById(targetId);
+          if (commentsBox) {
+            const isResponderBtn = btn.classList.contains('btn-responder-link');
+            const isOpen = commentsBox.classList.contains('is-open');
+
+            if (isResponderBtn) {
+              // Al presionar "Responder", abrir la interfaz y enfocar la casilla de texto
+              commentsBox.classList.add('is-open');
+              btn.classList.add('active-toggle');
+              const textarea = commentsBox.querySelector('.inline-reply-textarea, .inline-reply-input-author');
+              if (textarea) {
+                setTimeout(() => textarea.focus(), 120);
+              }
+            } else {
+              // Al presionar el icono de comentario, alternar vista
+              if (isOpen) {
+                commentsBox.classList.remove('is-open');
+                btn.classList.remove('active-toggle');
+              } else {
+                commentsBox.classList.add('is-open');
+                btn.classList.add('active-toggle');
+              }
+            }
+          }
+        });
+      });
+
+      // Manejo interactivo de likes mediante Fetch API y LocalStorage
+      const getLikedReports = () => {
+        try {
+          return JSON.parse(localStorage.getItem('esan_liked_reports') || '[]');
+        } catch (e) {
+          return [];
+        }
+      };
+
+      const addLikedReport = (id) => {
+        try {
+          const list = getLikedReports();
+          if (!list.includes(String(id))) {
+            list.push(String(id));
+            localStorage.setItem('esan_liked_reports', JSON.stringify(list));
+          }
+        } catch (e) {}
+      };
+
+      const removeLikedReport = (id) => {
+        try {
+          let list = getLikedReports();
+          list = list.filter(item => String(item) !== String(id));
+          localStorage.setItem('esan_liked_reports', JSON.stringify(list));
+        } catch (e) {}
+      };
+
+      const likedList = getLikedReports();
+
+      document.querySelectorAll('.btn-like-ajax').forEach(button => {
+        const reportId = button.getAttribute('data-report-id');
+
+        // Restaurar estado si ya le dio like previamente
+        if (reportId && likedList.includes(String(reportId))) {
+          button.classList.add('liked');
+        }
+
+        button.addEventListener('click', async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+
+          if (!reportId) return;
+
+          const isCurrentlyLiked = button.classList.contains('liked');
+          const targetAction = isCurrentlyLiked ? 'unlike' : 'like';
+
+          try {
+            const response = await fetch(`/reporte/${reportId}/like`, {
+              method: 'POST',
+              headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ action: targetAction })
+            });
+            if (response.ok) {
+              const data = await response.json();
+              const countSpan = button.querySelector('.like-count');
+              if (countSpan && data.likes !== undefined) {
+                countSpan.textContent = data.likes;
+              }
+              if (targetAction === 'unlike') {
+                button.classList.remove('liked');
+                removeLikedReport(reportId);
+              } else {
+                button.classList.add('liked');
+                addLikedReport(reportId);
+              }
+            }
+          } catch (err) {
+            console.error('Error al registrar me gusta:', err);
+          }
+        });
+      });
+
+      // Manejo interactivo de guardar / bookmark en favoritos (Guardados)
+      document.querySelectorAll('.btn-bookmark-ajax').forEach(button => {
+        button.addEventListener('click', async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+
+          const reportId = button.getAttribute('data-report-id');
+          if (!reportId) return;
+
+          try {
+            const response = await fetch(`/reporte/${reportId}/guardar`, {
+              method: 'POST',
+              headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Content-Type': 'application/json'
+              }
+            });
+            if (response.ok) {
+              const data = await response.json();
+              if (data.success) {
+                // Actualizar TODOS los botones de bookmark que tengan este reportId
+                document.querySelectorAll(`.btn-bookmark-ajax[data-report-id="${reportId}"]`).forEach(btn => {
+                  const svg = btn.querySelector('svg');
+                  const labelSpan = btn.querySelector('.bookmark-label');
+                  if (data.saved) {
+                    btn.classList.add('is-saved');
+                    btn.setAttribute('title', 'Guardado en tus favoritos (Guardados)');
+                    btn.style.color = 'var(--esan-red)';
+                    if (svg) svg.setAttribute('fill', 'currentColor');
+                    if (labelSpan) labelSpan.textContent = 'Guardado';
+                  } else {
+                    btn.classList.remove('is-saved');
+                    btn.setAttribute('title', 'Guardar reporte en Guardados');
+                    btn.style.color = '';
+                    if (svg) svg.setAttribute('fill', 'none');
+                    if (labelSpan) labelSpan.textContent = 'Guardar';
+                  }
+                });
+
+                // Si estamos en la vista de Guardados y se desguardó, ocultar tarjeta
+                if (window.location.pathname === '/guardados' && !data.saved) {
+                  const card = button.closest('.report-card');
+                  if (card) {
+                    card.style.transition = 'all 0.3s ease';
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                      card.remove();
+                      const remainingCards = document.querySelectorAll('.report-card');
+                      if (remainingCards.length === 0) {
+                        window.location.reload();
+                      }
+                    }, 300);
+                  }
+                }
+              }
+            }
+          } catch (err) {
+            console.error('Error al guardar reporte:', err);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

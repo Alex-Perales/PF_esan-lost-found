@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Publicar Nuevo Reporte - ESAN Lost & Found{% endblock %}
+
+{% block content %}
+<div class="form-container-card">
+  
+  <div style="margin-bottom: 1.25rem;">
+    <a href="{{ url_for('index') }}" class="back-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Volver al feed principal
+    </a>
+  </div>
+
+  <h1 class="form-title">Publicar Nuevo Reporte</h1>
+  <p class="form-subtitle">
+    Ayuda a la comunidad de la Universidad ESAN a encontrar u organizar objetos perdidos y encontrados en el campus.
+  </p>
+
+  <form action="{{ url_for('new_report') }}" method="POST" enctype="multipart/form-data">
+    
+    <!-- Fila 1: Tu Nombre y Nombre del Objeto -->
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label" for="author_name">
+          Tu Nombre <span class="required-star">*</span>
+        </label>
+        <input 
+          type="text" 
+          name="author_name" 
+          id="author_name" 
+          class="form-input" 
+          placeholder="Ej. Valeria Rodríguez" 
+          value="{{ form_data.author_name if form_data.author_name is defined else '' }}"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="item_name">
+          Nombre del Objeto <span class="required-star">*</span>
+        </label>
+        <input 
+          type="text" 
+          name="item_name" 
+          id="item_name" 
+          class="form-input" 
+          placeholder="Ej. Mochila negra Jansport" 
+          value="{{ form_data.item_name if form_data.item_name is defined else '' }}"
+          required
+        >
+      </div>
+    </div>
+
+    <!-- Fila 2: Estado y Categoría -->
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label" for="status">
+          Estado del Objeto <span class="required-star">*</span>
+        </label>
+        <select name="status" id="status" class="form-select" required>
+          <option value="PERDIDO" {% if form_data.status == 'PERDIDO' %}selected{% endif %}>PERDIDO (Busco este objeto)</option>
+          <option value="ENCONTRADO" {% if form_data.status == 'ENCONTRADO' %}selected{% endif %}>ENCONTRADO (Encontré este objeto)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="category">Categoría</label>
+        <select name="category" id="category" class="form-select">
+          <option value="Electrónica">Electrónica / Cuerdas / Cargadores</option>
+          <option value="Mochilas">Mochilas / Bolsos / Maletines</option>
+          <option value="Documentos">Documentos / Carnets / Billeteras</option>
+          <option value="Llaves">Llaves / Llaveros</option>
+          <option value="Accesorios">Accesorios / Tomatodos / Prendas</option>
+          <option value="Varios" selected>Varios / Otros</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Fila 3: Ubicación y Fecha -->
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label" for="location">
+          Ubicación en el Campus ESAN <span class="required-star">*</span>
+        </label>
+        <input 
+          type="text" 
+          name="location" 
+          id="location" 
+          class="form-input" 
+          placeholder="Ej. Biblioteca 2do piso, Aula B-203, Cafetería..." 
+          value="{{ form_data.location if form_data.location is defined else '' }}"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="date_reported">Fecha del suceso</label>
+        <input 
+          type="date" 
+          name="date_reported" 
+          id="date_reported" 
+          class="form-input" 
+          value="{{ today_date if today_date is defined else '' }}"
+        >
+      </div>
+    </div>
+
+    <!-- Descripción Detallada -->
+    <div class="form-group">
+      <label class="form-label" for="description">
+        Descripción del Objeto <span class="required-star">*</span>
+      </label>
+      <textarea 
+        name="description" 
+        id="description" 
+        class="form-textarea" 
+        style="min-height: 120px;" 
+        placeholder="Describe las características principales: marca, color, detalles distintivos, llaveros, estado..." 
+        required
+      >{{ form_data.description if form_data.description is defined else '' }}</textarea>
+    </div>
+
+    <!-- Subir Imagen -->
+    <div class="form-group">
+      <label class="form-label" for="image">
+        Fotografía del Objeto (Opcional)
+      </label>
+      <input 
+        type="file" 
+        name="image" 
+        id="image" 
+        class="form-input" 
+        accept="image/png, image/jpeg, image/webp"
+      >
+      <span style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">
+        Formatos soportados: JPG, PNG, WEBP. Tamaño máximo: 2MB.
+      </span>
+    </div>
+
+    <div style="margin-top: 1.75rem;">
+      <button type="submit" class="btn-submit-form">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Publicar Reporte
+      </button>
+    </div>
+
+  </form>
+
+</div>
+{% endblock %}
