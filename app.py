@@ -12,7 +12,7 @@ app = Flask(__name__)
 app.secret_key = 'esan_lost_found_secret_key_2026'
 
 # Configuración de base de datos y uploads
-DATABASE = 'esan_lost_found.db'
+DATABASE = os.path.join(app.root_path, 'esan_lost_found.db')
 UPLOAD_FOLDER = os.path.join(app.root_path, 'static', 'uploads')
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
 
