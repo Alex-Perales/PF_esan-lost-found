@@ -16,108 +16,148 @@
 
 ---
 
+## 💡 Funcionalidades Principales
+
+- **Cuentas de usuario reales:** registro e inicio de sesión con correo y contraseña (hasheada). Publicar reportes, comentar, dar "Me interesa" y guardar favoritos requiere haber iniciado sesión.
+- **Dueño real por reporte:** solo la cuenta que publicó un reporte puede editarlo, marcarlo como "RESUELTO" o eliminarlo — verificado por usuario en la base de datos, no por un nombre escrito a mano.
+- **Landing page (Inicio):** hero de bienvenida, sección "¿Cómo funciona?", categorías rápidas, "Misión y Visión" y una llamada a la acción hacia Reportes.
+- **Feed de Reportes:** búsqueda de texto libre, filtros por categoría/fecha/orden, pestañas Todos/Perdido/Encontrado, y layout tipo *masonry* en 2 columnas en pantallas anchas (las tarjetas se reacomodan solas al abrir/cerrar comentarios).
+- **Publicación de reportes:** objetos perdidos o encontrados con foto opcional, categoría, ubicación y descripción.
+- **Comentarios y "Me interesa":** por cuenta real; los "me interesa" quedan registrados por usuario (no un contador global sin control).
+- **Mis reportes / Guardados:** cada cuenta ve únicamente sus propias publicaciones y sus propios favoritos.
+- **Mensajes flash:** notificaciones flotantes que se autocierran, sin empujar el contenido de la página.
+
+---
+
 ## 📁 Estructura del Proyecto
 
 ```text
-esan-lost-found/
-├── app.py                  # Aplicación principal Flask (rutas, base de datos SQLite y lógica)
-├── esan_lost_found.db      # Base de datos SQLite (se genera automáticamente)
+PF_esan-lost-found/
+├── app.py                  # Aplicación Flask: rutas, autenticación, base de datos SQLite y lógica
+├── esan_lost_found.db      # Base de datos SQLite (se genera y siembra sola al arrancar)
 ├── requirements.txt        # Dependencias de Python (Flask, Werkzeug)
 ├── README.md               # Documentación e instrucciones
 ├── static/
 │   ├── style.css           # Estilos CSS con diseño ESAN responsive
-│   └── uploads/            # Carpeta para almacenar fotografías subidas por usuarios
+│   ├── hero-bg.jpg          # Imagen de fondo del hero de Inicio
+│   ├── step-*.jpg           # Fotos de la sección "¿Cómo funciona?"
+│   ├── mv-mision.avif / mv-vision.jpg  # Fotos de "Misión y Visión"
+│   └── uploads/             # Fotografías subidas por los usuarios al publicar reportes
 └── templates/
-    ├── base.html           # Plantilla base (header, navbar, footer, alertas, scripts)
-    ├── index.html          # Feed principal (búsqueda, pestañas, tarjetas, 2 comentarios visibles)
-    ├── detail.html         # Vista detallada, todos los comentarios, formulario y acciones de autor
-    ├── new.html            # Formulario para publicar nuevo reporte
-    └── edit.html           # Formulario para editar reporte existente
+    ├── base.html            # Plantilla base (header, menú lateral, footer, alertas, scripts)
+    ├── landing.html         # Landing page de Inicio
+    ├── index.html           # Feed de Reportes (búsqueda, filtros, tarjetas)
+    ├── detail.html          # Vista detallada de un reporte, comentarios y acciones de autor
+    ├── new.html             # Formulario para publicar nuevo reporte
+    ├── edit.html            # Formulario para editar un reporte propio
+    ├── login.html           # Iniciar sesión
+    └── register.html        # Crear cuenta
 ```
+
+### Tablas de la base de datos
+`users`, `reports`, `comments`, `saved_reports` (favoritos por usuario) y `report_likes` ("me interesa" por usuario). Se crean y migran automáticamente al arrancar la app — no requiere ningún paso manual.
 
 ---
 
 ## ⚡ Ejecución Local
 
 ### Prerrequisitos
-- Python 3.8 o superior instalado en tu equipo.
+- Python 3.10 o superior instalado en tu equipo (probado también con 3.13).
 
 ### Pasos
-1. Clonar o descargar este repositorio.
-2. Navegar a la carpeta raíz del proyecto en la terminal.
-3. Crear e iniciar un entorno virtual (opcional pero recomendado):
+1. Clonar este repositorio:
+   ```bash
+   git clone https://github.com/Alex-Perales/PF_esan-lost-found.git
+   cd PF_esan-lost-found
+   ```
+2. Crear e iniciar un entorno virtual (opcional pero recomendado):
    ```bash
    python -m venv venv
    source venv/bin/activate   # En Linux/macOS
    # o bien:
    venv\Scripts\activate      # En Windows
    ```
-4. Instalar dependencias necesarias:
+3. Instalar dependencias necesarias:
    ```bash
    pip install -r requirements.txt
    ```
-5. Ejecutar la aplicación:
+4. Ejecutar la aplicación:
    ```bash
    python app.py
    ```
-6. Abrir en el navegador web la dirección:
+5. Abrir en el navegador web:
    ```text
    http://localhost:3000   (o http://127.0.0.1:3000)
    ```
+6. Crear una cuenta desde **Crear cuenta** en el menú lateral para poder publicar reportes, comentar y guardar favoritos.
 
 ---
 
 ## 🚀 Despliegue en PythonAnywhere
 
-Sigue estos pasos para publicar la aplicación de manera gratuita en [PythonAnywhere](https://www.pythonanywhere.com/):
+Sigue estos pasos para publicar la aplicación de manera gratuita en [PythonAnywhere](https://www.pythonanywhere.com/). Reemplaza `tuusuario` por tu usuario real de PythonAnywhere en **todas** las rutas.
 
-1. **Crear una cuenta:**
-   Registrarse en PythonAnywhere.
+1. **Crear una cuenta** en PythonAnywhere (plan gratuito "Beginner").
 
-2. **Subir los archivos:**
-   - Abre una consola Bash en PythonAnywhere y clona tu repositorio GitHub o sube el archivo ZIP desde la pestaña **Files**.
-
-3. **Crear Entorno Virtual e Instalar Dependencias:**
-   En la consola Bash de PythonAnywhere:
+2. **Clonar el repositorio:**
+   Abre una consola **Bash** desde el Dashboard y ejecuta:
    ```bash
-   mkvirtualenv --python=/usr/bin/python3.10 esan-env
-   pip install -r requirements.txt
+   git clone https://github.com/Alex-Perales/PF_esan-lost-found.git
    ```
 
-4. **Configurar la Web App:**
-   - Ve a la pestaña **Web** en PythonAnywhere.
-   - Haz clic en **Add a new web app**.
-   - Selecciona **Manual configuration** (no elijas el template de Flask predeterminado).
-   - Selecciona la versión de **Python 3.10**.
+3. **Crear el entorno virtual e instalar dependencias:**
+   ```bash
+   mkvirtualenv --python=/usr/bin/python3.10 esan-env
+   pip install -r PF_esan-lost-found/requirements.txt
+   ```
+   (Puedes usar `/usr/bin/python3.13` si esa versión está disponible en tu cuenta; ambas funcionan.)
 
-5. **Configurar el entorno virtual y la ruta del proyecto:**
-   - En **Virtualenv**, establece la ruta de tu entorno creado: `/home/tuusuario/.virtualenvs/esan-env`.
-   - En **Source code**, coloca la ruta absoluta a tu carpeta: `/home/tuusuario/esan-lost-found`.
+4. **Crear la Web App:**
+   - Ve a la pestaña **Web** → **Add a new web app**.
+   - Elige **Manual configuration** (no la plantilla de Flask predeterminada).
+   - Selecciona la misma versión de Python que usaste en el paso 3.
+
+5. **Configurar la ruta del proyecto y el virtualenv:**
+   En la página de configuración de la Web App, haz clic sobre cada valor para editarlo:
+   - **Source code:** `/home/tuusuario/PF_esan-lost-found`
+   - **Virtualenv:** `/home/tuusuario/.virtualenvs/esan-env`
+
+   > ⚠️ Es fácil dejar el texto literal "tuusuario" sin reemplazar — si ves "This directory does not exist" o "No virtualenv detected", revisa que hayas puesto tu usuario real ahí.
 
 6. **Editar el archivo WSGI:**
-   En la sección **Code** de la pestaña Web, haz clic en el enlace del archivo `WSGI configuration file` (ej: `/var/www/tuusuario_pythonanywhere_com_wsgi.py`) y reemplaza todo su contenido por:
-
+   En la sección **Code**, abre el **WSGI configuration file** y reemplaza todo su contenido por:
    ```python
    import sys
-   import os
 
-   # Ruta completa al proyecto
-   project_home = '/home/tuusuario/esan-lost-found'
+   project_home = '/home/tuusuario/PF_esan-lost-found'
    if project_home not in sys.path:
        sys.path.insert(0, project_home)
 
    from app import app as application
    ```
 
-7. **Reiniciar la aplicación:**
-   Haz clic en el botón verde **Reload tuusuario.pythonanywhere.com** en la parte superior de la página Web. ¡Listo! Tu aplicación estará en línea.
+7. **(Opcional) Servir archivos estáticos directo:**
+   En la sección **Static files**, agrega:
+   - URL: `/static/`
+   - Directory: `/home/tuusuario/PF_esan-lost-found/static/`
+
+8. **Recargar:**
+   Presiona el botón verde **Reload** arriba de la página Web.
+
+9. **Probar:** abre `https://tuusuario.pythonanywhere.com`.
+
+### Actualizar la app después de hacer cambios
+```bash
+cd PF_esan-lost-found
+git pull
+```
+y luego el botón **Reload** en la pestaña Web.
 
 ---
 
-## 💡 Funcionalidades Principales
+## 🔒 Notas de seguridad
 
-- **Publicación:** Crear reportes de objetos perdidos o encontrados adjuntando fotos opcionales.
-- **Búsqueda e Interacción:** Filtrar por tipo (Perdidos / Encontrados / Todos), buscar texto libre y dar "Me interesa" a los reportes.
-- **Comentarios:** Responder a publicaciones aportando pistas sobre el paradero del objeto.
-- **Visualización de últimos 2 comentarios:** Vista rápida de respuestas recientes directamente en las tarjetas del feed.
-- **Acciones de Autor:** Editar, eliminar o marcar como "RESUELTO" confirmando el nombre de autor original.
+Este proyecto es de práctica/aprendizaje. Antes de usarlo con datos reales sensibles, considera:
+- Mover `app.secret_key` (en `app.py`) a una variable de entorno en vez de dejarlo escrito en el código.
+- Agregar protección CSRF a los formularios.
+- Poner `debug=False` explícitamente si alguna vez se ejecuta `app.run()` en un entorno expuesto a internet (bajo WSGI de PythonAnywhere esto no aplica, ya que esa línea no se ejecuta).
