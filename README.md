@@ -1,6 +1,6 @@
-# ESAN Lost & Found 🌲
+# ESAN Perdidos y Encontrados 🌲
 
-**ESAN Lost & Found** es una aplicación web comunitaria para alumnos, docentes y personal administrativo de la **Universidad ESAN**. Permite reportar, buscar y comentar sobre objetos perdidos o encontrados en las instalaciones del campus de manera rápida, transparente e intuitiva.
+**ESAN Perdidos y Encontrados** es una aplicación web comunitaria para alumnos, docentes y personal administrativo de la **Universidad ESAN**. Permite reportar, buscar y comentar sobre objetos perdidos o encontrados en las instalaciones del campus de manera rápida, transparente e intuitiva.
 
 ---
 

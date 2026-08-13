@@ -49,6 +49,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
 }
 
 a {
@@ -1955,13 +1956,103 @@ a {
 
 /* FOOTER */
 .footer {
-  background: var(--esan-red);
-  border-top: 1px solid var(--esan-dark-red);
-  padding: 1.5rem;
-  text-align: center;
-  font-size: 0.82rem;
+  background: #121212;
+  border-top: 3px solid var(--esan-red);
+  padding: 2.5rem 1.5rem 1.75rem 1.5rem;
+  font-size: 0.85rem;
   color: #FFFFFF;
   margin-top: auto;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  text-align: left;
+}
+
+.footer-col {
+  flex: 1 1 220px;
+}
+
+.footer-col-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 1.1rem;
+}
+
+.footer-title-bar {
+  width: 4px;
+  height: 18px;
+  background: var(--esan-red);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.footer-contact-label {
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 0.75rem;
+}
+
+.footer-contact-label:first-of-type {
+  margin-top: 0;
+}
+
+.footer-contact-value {
+  color: #FFFFFF;
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+.footer-brand-title {
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.footer-brand-text {
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 0.35rem;
+}
+
+.footer-social {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.footer-social-link {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.footer-social-link:hover {
+  background: var(--esan-red);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.footer-social-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 640px) {
+  .footer-container {
+    flex-direction: column;
+    gap: 2rem;
+  }
 }
 
 /* ==========================================================================
@@ -2334,17 +2425,39 @@ a {
 .landing-page {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.5rem;
+}
+
+.landing-section {
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.5rem;
+}
+
+.landing-section-gray {
+  background: #F1F5F9;
+}
+
+.landing-section-red {
+  background: var(--esan-light-red);
+}
+
+.landing-section-green {
+  background: #F0FDF4;
 }
 
 .landing-hero {
   position: relative;
-  border-radius: var(--radius-lg);
+  left: 50%;
+  right: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  margin-top: -1rem;
   overflow: hidden;
   background-size: cover;
   background-position: center;
   background-color: var(--text-primary);
-  min-height: 340px;
+  min-height: 440px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2365,7 +2478,7 @@ a {
   text-align: center;
   color: #FFFFFF;
   padding: 2.5rem 1.5rem;
-  max-width: 560px;
+  max-width: 720px;
 }
 
 .landing-hero-logo {
@@ -2450,21 +2563,12 @@ a {
   text-align: center;
 }
 
-.landing-step-icon {
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 0.75rem auto;
-  background: var(--esan-light-red);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.landing-step-icon svg {
-  width: 24px;
-  height: 24px;
-  color: var(--esan-red);
+.landing-step-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: 0.85rem;
 }
 
 .landing-step h3 {
@@ -2602,6 +2706,52 @@ a {
 
   .landing-hero-title {
     font-size: 2rem;
+  }
+
+  .landing-hero {
+    margin-top: -1.5rem;
+    min-height: 520px;
+  }
+}
+
+.landing-mv-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.landing-mv-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+
+.landing-mv-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: 0.85rem;
+}
+
+.landing-mv-card h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.landing-mv-card p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .landing-mv-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
   }
 }
 

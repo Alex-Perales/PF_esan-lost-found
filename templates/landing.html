@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}ESAN Lost & Found - Inicio{% endblock %}
+{% block title %}ESAN Perdidos y Encontrados - Inicio{% endblock %}
 
 {% block content %}
 <div class="landing-page">
@@ -8,11 +8,6 @@
   <!-- HERO -->
   <section class="landing-hero" style="background-image: url('{{ url_for('static', filename='hero-bg.jpg') }}');">
     <div class="landing-hero-inner">
-      <div class="landing-hero-logo">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 2L4 12H7L3 17H8L7 22H17L16 17H21L17 12H20L12 2Z" />
-        </svg>
-      </div>
       <h1 class="landing-hero-title">Encuentra lo que perdiste, ayuda a otros a encontrar lo suyo</h1>
       <p class="landing-hero-subtitle">La plataforma comunitaria de objetos perdidos y encontrados de la Universidad ESAN.</p>
       <div class="landing-hero-actions">
@@ -23,39 +18,21 @@
   </section>
 
   <!-- COMO FUNCIONA -->
-  <section class="landing-section">
+  <section class="landing-section landing-section-gray">
     <h2 class="landing-section-title">¿Cómo funciona?</h2>
     <div class="landing-steps">
       <div class="landing-step">
-        <div class="landing-step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect>
-            <line x1="12" y1="8" x2="12" y2="16"></line>
-            <line x1="8" y1="12" x2="16" y2="12"></line>
-          </svg>
-        </div>
+        <img class="landing-step-img" src="{{ url_for('static', filename='step-reportalo.jpg') }}" alt="Reporta el objeto perdido o encontrado">
         <h3>1. Repórtalo</h3>
         <p>Publica el objeto que perdiste o encontraste con una foto y su ubicación.</p>
       </div>
       <div class="landing-step">
-        <div class="landing-step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-        </div>
+        <img class="landing-step-img" src="{{ url_for('static', filename='step-comunidad.jpg') }}" alt="La comunidad ESAN colabora buscando el objeto">
         <h3>2. La comunidad lo busca</h3>
         <p>Estudiantes y personal comentan con pistas para ayudar a encontrarlo.</p>
       </div>
       <div class="landing-step">
-        <div class="landing-step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-        </div>
+        <img class="landing-step-img" src="{{ url_for('static', filename='step-recuperalo.jpg') }}" alt="Recupera tu objeto perdido">
         <h3>3. Recupéralo</h3>
         <p>Coordina la entrega y marca el reporte como resuelto.</p>
       </div>
@@ -63,7 +40,7 @@
   </section>
 
   <!-- CATEGORÍAS RÁPIDAS -->
-  <section class="landing-section">
+  <section class="landing-section landing-section-red">
     <h2 class="landing-section-title">Categorías rápidas</h2>
     <div class="landing-chips-carousel">
       <button type="button" class="chips-nav-btn chips-nav-prev" aria-label="Ver categorías anteriores">
@@ -137,6 +114,23 @@
     </div>
   </section>
 
+  <!-- MISIÓN Y VISIÓN -->
+  <section class="landing-section landing-section-green">
+    <h2 class="landing-section-title">Misión y Visión</h2>
+    <div class="landing-mv-grid">
+      <div class="landing-mv-card">
+        <img class="landing-mv-img" src="{{ url_for('static', filename='mv-mision.avif') }}" alt="Misión: reunión de colaboración">
+        <h3>Misión</h3>
+        <p>Conectar a la comunidad ESAN para que cada objeto perdido encuentre su camino de regreso, facilitando un canal rápido, transparente y confiable entre alumnos, docentes y personal administrativo.</p>
+      </div>
+      <div class="landing-mv-card">
+        <img class="landing-mv-img" src="{{ url_for('static', filename='mv-vision.jpg') }}" alt="Visión: binoculares mirando hacia el horizonte">
+        <h3>Visión</h3>
+        <p>Ser la plataforma de referencia del campus ESAN para la gestión de objetos perdidos y encontrados, construyendo una comunidad más colaboradora donde ningún reporte quede sin resolver.</p>
+      </div>
+    </div>
+  </section>
+
 </div>
 {% endblock %}
 
@@ -149,8 +143,40 @@
     if (!track || !prevBtn || !nextBtn) return;
 
     const scrollStep = () => track.clientWidth * 0.6;
-    prevBtn.addEventListener('click', () => track.scrollBy({ left: -scrollStep(), behavior: 'smooth' }));
-    nextBtn.addEventListener('click', () => track.scrollBy({ left: scrollStep(), behavior: 'smooth' }));
+
+    function scrollNext() {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft >= maxScroll - 5) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: scrollStep(), behavior: 'smooth' });
+      }
+    }
+
+    function scrollPrev() {
+      if (track.scrollLeft <= 5) {
+        track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: -scrollStep(), behavior: 'smooth' });
+      }
+    }
+
+    let autoplayId = null;
+    function startAutoplay() {
+      stopAutoplay();
+      autoplayId = setInterval(scrollNext, 3000);
+    }
+    function stopAutoplay() {
+      if (autoplayId) clearInterval(autoplayId);
+    }
+
+    prevBtn.addEventListener('click', () => { scrollPrev(); startAutoplay(); });
+    nextBtn.addEventListener('click', () => { scrollNext(); startAutoplay(); });
+    track.addEventListener('mouseenter', stopAutoplay);
+    track.addEventListener('mouseleave', startAutoplay);
+    track.addEventListener('touchstart', stopAutoplay, { passive: true });
+
+    startAutoplay();
   });
 </script>
 {% endblock %}

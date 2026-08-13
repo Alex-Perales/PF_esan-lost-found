@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}ESAN Lost & Found - Objetos Perdidos y Encontrados{% endblock %}</title>
+  <title>{% block title %}ESAN Perdidos y Encontrados{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌲</text></svg>">
 </head>
@@ -24,7 +24,7 @@
         </button>
 
         <!-- Logo ESAN con Arbolito -->
-        <a href="{{ url_for('landing') }}" class="brand-link" title="Ir al inicio - ESAN Lost & Found">
+        <a href="{{ url_for('landing') }}" class="brand-link" title="Ir al inicio - ESAN Perdidos y Encontrados">
           <div class="logo-tree-icon">
             <!-- Ícono de arbolito pino / pino de navidad ESAN -->
             <svg viewBox="0 0 24 24">
@@ -33,7 +33,7 @@
           </div>
           <div class="brand-text-container">
             <span class="brand-title">ESAN</span>
-            <span class="brand-subtitle">Lost & Found</span>
+            <span class="brand-subtitle">Perdidos y Encontrados</span>
           </div>
         </a>
       </div>
@@ -76,7 +76,7 @@
         </div>
         <div class="drawer-brand-text">
           <span class="drawer-brand-title">ESAN</span>
-          <span class="drawer-brand-sub">Lost & Found</span>
+          <span class="drawer-brand-sub">Perdidos y Encontrados</span>
         </div>
       </div>
       <button type="button" id="btn-close-drawer" class="drawer-close-btn" aria-label="Cerrar menú">
@@ -176,9 +176,9 @@
   </aside>
 
   <!-- MENSAJES FLASH -->
-  <div class="flash-messages">
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
         {% for category, message in messages %}
           <div class="alert alert-{{ category }}">
             {% if category == 'success' %}
@@ -191,9 +191,9 @@
             {{ message }}
           </div>
         {% endfor %}
-      {% endif %}
-    {% endwith %}
-  </div>
+      </div>
+    {% endif %}
+  {% endwith %}
 
   <!-- CONTENIDO PRINCIPAL -->
   <main class="main-content">
@@ -202,9 +202,52 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0.4rem;">
-      <p style="font-weight: 700; color: #FFFFFF;">Universidad ESAN - Plataforma Comunitaria Lost & Found</p>
-      <p style="color: rgba(255, 255, 255, 0.85);">Servicio exclusivo para alumnos, profesores y personal administrativo del campus ESAN.</p>
+    <div class="footer-container">
+
+      <!-- 1. Redes sociales -->
+      <div class="footer-col">
+        <h3 class="footer-col-title"><span class="footer-title-bar"></span>Nuestras redes sociales</h3>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/uesan" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Facebook ESAN" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.5 9.95v-7.04H7.9v-2.91h2.6V9.8c0-2.57 1.53-3.99 3.87-3.99 1.12 0 2.3.2 2.3.2v2.53h-1.3c-1.28 0-1.68.8-1.68 1.62v1.95h2.86l-.46 2.91h-2.4v7.04A10 10 0 0 0 22 12z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/uesan_oficial/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram ESAN" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/user/UniversidadEsan" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube ESAN" title="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+            </svg>
+          </a>
+          <a href="https://www.tiktok.com/@somosesan" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="TikTok ESAN" title="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Comuníquense con nosotros -->
+      <div class="footer-col">
+        <h3 class="footer-col-title"><span class="footer-title-bar"></span>Comuníquense con nosotros</h3>
+        <p class="footer-contact-label">Dirección:</p>
+        <p class="footer-contact-value">Alonso de Molina 1652, Monterrico, Surco</p>
+        <p class="footer-contact-label">Teléfono:</p>
+        <p class="footer-contact-value">317-7200, 712-7200</p>
+        <p class="footer-contact-label">Correo:</p>
+        <p class="footer-contact-value">informes@esan.edu.pe</p>
+      </div>
+
+      <!-- 3. Mensaje de la plataforma -->
+      <div class="footer-col">
+        <h3 class="footer-col-title"><span class="footer-title-bar"></span>Sobre la plataforma</h3>
+        <p class="footer-brand-title">Universidad ESAN - Plataforma Comunitaria Perdidos y Encontrados</p>
+        <p class="footer-brand-text">Servicio exclusivo para alumnos, profesores y personal administrativo del campus ESAN.</p>
+      </div>
+
     </div>
   </footer>
 
