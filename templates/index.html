@@ -40,7 +40,7 @@
             <option value="Documentos" {% if current_category == 'Documentos' %}selected{% endif %}>Documentos</option>
             <option value="Llaves" {% if current_category == 'Llaves' %}selected{% endif %}>Llaves</option>
             <option value="Accesorios" {% if current_category == 'Accesorios' %}selected{% endif %}>Accesorios</option>
-            <option value="Varios" {% if current_category == 'Varios' %}selected{% endif %}>Varios</option>
+            <option value="Varios" {% if current_category == 'Varios' %}selected{% endif %}>Varios / Otros</option>
           </select>
           <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="6 9 12 15 18 9"></polyline>
@@ -185,7 +185,7 @@
               <!-- Barra de Reacciones e Interacción -->
               <div class="card-reactions-bar">
                 <div class="reactions-counters">
-                  <button class="btn-heart-like btn-like-ajax" data-report-id="{{ report.id }}" title="Me interesa">
+                  <button class="btn-heart-like btn-like-ajax {% if report.id in liked_ids %}liked{% endif %}" data-report-id="{{ report.id }}" title="{% if report.id in liked_ids %}Quitar 'me interesa'{% else %}Me interesa{% endif %}">
                     <svg viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                     </svg>
@@ -285,36 +285,36 @@
                 <span>Responder a este reporte</span>
               </div>
 
-              <form action="{{ url_for('add_comment', report_id=report.id) }}" method="POST" class="inline-reply-form">
-                <input 
-                  type="text" 
-                  name="author_name" 
-                  placeholder="Tu Nombre (Ej. Juan Pérez)" 
-                  required 
-                  class="inline-reply-input-author"
-                >
-                <textarea 
-                  name="content" 
-                  id="reply-textarea-{{ report.id }}" 
-                  placeholder="Escribe tu respuesta o información sobre el objeto..." 
-                  rows="2" 
-                  required 
-                  class="inline-reply-textarea"
-                ></textarea>
+              {% if current_user %}
+                <form action="{{ url_for('add_comment', report_id=report.id) }}" method="POST" class="inline-reply-form">
+                  <textarea
+                    name="content"
+                    id="reply-textarea-{{ report.id }}"
+                    placeholder="Escribe tu respuesta o información sobre el objeto..."
+                    rows="2"
+                    required
+                    class="inline-reply-textarea"
+                  ></textarea>
 
-                <div class="inline-reply-footer">
-                  <a href="{{ url_for('report_detail', report_id=report.id) }}" class="inline-view-detail-link">
-                    Ver reporte completo →
-                  </a>
-                  <button type="submit" class="btn-submit-reply-red">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                      <line x1="22" y1="2" x2="11" y2="13"></line>
-                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                    </svg>
-                    Comentar
-                  </button>
-                </div>
-              </form>
+                  <div class="inline-reply-footer">
+                    <a href="{{ url_for('report_detail', report_id=report.id) }}" class="inline-view-detail-link">
+                      Ver reporte completo →
+                    </a>
+                    <button type="submit" class="btn-submit-reply-red">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                      </svg>
+                      Comentar
+                    </button>
+                  </div>
+                </form>
+              {% else %}
+                <p style="font-size: 0.85rem; color: var(--text-secondary); padding: 0.4rem 0;">
+                  <a href="{{ url_for('login', next=request.path) }}" style="color: var(--esan-red); font-weight: 700; text-decoration: none;">Inicia sesión</a>
+                  para comentar.
+                </p>
+              {% endif %}
             </div>
 
           </div>

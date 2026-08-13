@@ -22,7 +22,7 @@
 esan-lost-found/
 ├── app.py                  # Aplicación principal Flask (rutas, base de datos SQLite y lógica)
 ├── esan_lost_found.db      # Base de datos SQLite (se genera automáticamente)
-├── requirements.txt        # Dependencias de Python (Flask, Pillow, Werkzeug)
+├── requirements.txt        # Dependencias de Python (Flask, Werkzeug)
 ├── README.md               # Documentación e instrucciones
 ├── static/
 │   ├── style.css           # Estilos CSS con diseño ESAN responsive

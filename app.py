@@ -1,10 +1,12 @@
 import os
 import sqlite3
 from datetime import datetime
+from functools import wraps
 from flask import (
     Flask, render_template, request, redirect, url_for, flash, jsonify, g, session
 )
 from werkzeug.utils import secure_filename
+from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 app.secret_key = 'esan_lost_found_secret_key_2026'
@@ -39,15 +41,53 @@ def close_db(exception):
         db.close()
 
 
+def login_required(view):
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if not session.get('user_id'):
+            flash('Inicia sesión para continuar.', 'error')
+            return redirect(url_for('login', next=request.path))
+        return view(*args, **kwargs)
+    return wrapped
+
+
 @app.context_processor
 def inject_globals():
-    saved_ids = [int(i) for i in session.get('saved_ids', [1, 6])]
-    my_report_ids = [int(i) for i in session.get('my_report_ids', [1, 6])]
+    user_id = session.get('user_id')
+    current_user = None
+    saved_ids = []
+    saved_count = 0
+    my_count = 0
+    liked_ids = []
+
+    if user_id:
+        db = get_db()
+        cursor = db.cursor()
+
+        cursor.execute('SELECT id, name, email FROM users WHERE id = ?', (user_id,))
+        row = cursor.fetchone()
+        if row:
+            current_user = dict(row)
+
+            cursor.execute('SELECT report_id FROM saved_reports WHERE user_id = ?', (user_id,))
+            saved_ids = [r['report_id'] for r in cursor.fetchall()]
+            saved_count = len(saved_ids)
+
+            cursor.execute('SELECT COUNT(*) FROM reports WHERE user_id = ?', (user_id,))
+            my_count = cursor.fetchone()[0]
+
+            cursor.execute('SELECT report_id FROM report_likes WHERE user_id = ?', (user_id,))
+            liked_ids = [r['report_id'] for r in cursor.fetchall()]
+        else:
+            # El usuario de la sesión ya no existe en la base de datos
+            session.clear()
+
     return dict(
+        current_user=current_user,
         saved_ids=saved_ids,
-        saved_count=len(saved_ids),
-        my_report_ids=my_report_ids,
-        my_count=len(my_report_ids)
+        saved_count=saved_count,
+        my_count=my_count,
+        liked_ids=liked_ids
     )
 
 
@@ -56,10 +96,22 @@ def init_db():
         db = get_db()
         cursor = db.cursor()
 
+        # Tabla de usuarios
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL UNIQUE,
+                password_hash TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ''')
+
         # Tabla de reportes
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS reports (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER,
                 author_name TEXT NOT NULL,
                 item_name TEXT NOT NULL,
                 status TEXT NOT NULL,
@@ -69,7 +121,8 @@ def init_db():
                 date_reported TEXT NOT NULL,
                 image_filename TEXT,
                 likes_count INTEGER DEFAULT 0,
-                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (user_id) REFERENCES users (id)
             )
         ''')
 
@@ -84,7 +137,38 @@ def init_db():
                 FOREIGN KEY (report_id) REFERENCES reports (id) ON DELETE CASCADE
             )
         ''')
+
+        # Tabla de reportes guardados (favoritos) por usuario
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS saved_reports (
+                user_id INTEGER NOT NULL,
+                report_id INTEGER NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (user_id, report_id),
+                FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+                FOREIGN KEY (report_id) REFERENCES reports (id) ON DELETE CASCADE
+            )
+        ''')
+
+        # Tabla de "me interesa" (likes) por usuario
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS report_likes (
+                user_id INTEGER NOT NULL,
+                report_id INTEGER NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (user_id, report_id),
+                FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+                FOREIGN KEY (report_id) REFERENCES reports (id) ON DELETE CASCADE
+            )
+        ''')
         db.commit()
+
+        # Migración: agregar user_id a bases de datos creadas antes de este cambio
+        cursor.execute("PRAGMA table_info(reports)")
+        report_columns = [col[1] for col in cursor.fetchall()]
+        if 'user_id' not in report_columns:
+            cursor.execute('ALTER TABLE reports ADD COLUMN user_id INTEGER REFERENCES users(id)')
+            db.commit()
 
         # Sembrar datos iniciales si la tabla está vacía
         cursor.execute('SELECT COUNT(*) FROM reports')
@@ -150,7 +234,7 @@ def init_db():
                     "Mateo G.",
                     "Llaves con llavero rojo",
                     "PERDIDO",
-                    "Varios",
+                    "Llaves",
                     "Juego de 3 llaves metálicas con un llavero rojo de goma en forma de aro.",
                     "Estacionamiento de bicicletas",
                     "8 ago 2026, 09:10 a. m.",
@@ -277,6 +361,88 @@ def init_db():
 @app.route('/')
 def landing():
     return render_template('landing.html')
+
+
+# RUTA: Crear cuenta
+@app.route('/registro', methods=['GET', 'POST'])
+def register():
+    if session.get('user_id'):
+        return redirect(url_for('index'))
+
+    if request.method == 'POST':
+        name = request.form.get('name', '').strip()
+        email = request.form.get('email', '').strip().lower()
+        password = request.form.get('password', '')
+        confirm_password = request.form.get('confirm_password', '')
+
+        if not name or not email or not password:
+            flash('Completa todos los campos.', 'error')
+            return render_template('register.html', form_data=request.form)
+
+        if len(password) < 6:
+            flash('La contraseña debe tener al menos 6 caracteres.', 'error')
+            return render_template('register.html', form_data=request.form)
+
+        if password != confirm_password:
+            flash('Las contraseñas no coinciden.', 'error')
+            return render_template('register.html', form_data=request.form)
+
+        db = get_db()
+        cursor = db.cursor()
+        cursor.execute('SELECT id FROM users WHERE email = ?', (email,))
+        if cursor.fetchone():
+            flash('Ya existe una cuenta registrada con ese correo.', 'error')
+            return render_template('register.html', form_data=request.form)
+
+        cursor.execute(
+            'INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)',
+            (name, email, generate_password_hash(password))
+        )
+        db.commit()
+
+        session['user_id'] = cursor.lastrowid
+        session['user_name'] = name
+
+        flash(f'¡Bienvenido, {name}! Tu cuenta fue creada correctamente.', 'success')
+        return redirect(url_for('index'))
+
+    return render_template('register.html', form_data={})
+
+
+# RUTA: Iniciar sesión
+@app.route('/ingresar', methods=['GET', 'POST'])
+def login():
+    if session.get('user_id'):
+        return redirect(url_for('index'))
+
+    if request.method == 'POST':
+        email = request.form.get('email', '').strip().lower()
+        password = request.form.get('password', '')
+
+        db = get_db()
+        cursor = db.cursor()
+        cursor.execute('SELECT * FROM users WHERE email = ?', (email,))
+        user = cursor.fetchone()
+
+        if not user or not check_password_hash(user['password_hash'], password):
+            flash('Correo o contraseña incorrectos.', 'error')
+            return render_template('login.html', form_data=request.form)
+
+        session['user_id'] = user['id']
+        session['user_name'] = user['name']
+
+        flash(f'¡Bienvenido de nuevo, {user["name"]}!', 'success')
+        return redirect(request.args.get('next') or url_for('index'))
+
+    return render_template('login.html', form_data={})
+
+
+# RUTA: Cerrar sesión
+@app.route('/salir', methods=['POST'])
+def logout():
+    session.clear()
+    flash('Cerraste sesión correctamente.', 'info')
+    return redirect(url_for('landing'))
 
 
 # RUTA 1.5: Feed de Reportes
@@ -413,12 +579,13 @@ def report_detail(report_id):
 
 # RUTA 3: Agregar Comentario
 @app.route('/reporte/<int:report_id>/comentar', methods=['POST'])
+@login_required
 def add_comment(report_id):
-    author_name = request.form.get('author_name', '').strip()
+    author_name = session['user_name']
     content = request.form.get('content', '').strip()
 
-    if not author_name or not content:
-        flash('Por favor ingresa tu nombre y un comentario.', 'error')
+    if not content:
+        flash('Por favor escribe un comentario.', 'error')
         return redirect(request.referrer or url_for('report_detail', report_id=report_id))
 
     db = get_db()
@@ -438,25 +605,41 @@ def add_comment(report_id):
     return redirect(request.referrer or url_for('report_detail', report_id=report_id))
 
 
-# RUTA 4: Dar Like o Quitar Like a un reporte
+# RUTA 4: Dar "Me interesa" o quitarlo a un reporte
 @app.route('/reporte/<int:report_id>/like', methods=['POST'])
 def like_report(report_id):
+    is_ajax = request.headers.get('X-Requested-With') == 'XMLHttpRequest' or request.is_json
+    user_id = session.get('user_id')
+
+    if not user_id:
+        if is_ajax:
+            return jsonify({'success': False, 'error': 'login_required'}), 401
+        flash('Inicia sesión para reaccionar a un reporte.', 'error')
+        return redirect(url_for('login', next=request.referrer or url_for('index')))
+
     db = get_db()
     cursor = db.cursor()
 
-    action = 'like'
-    if request.is_json:
-        data = request.get_json() or {}
-        action = data.get('action', 'like')
-    elif request.form.get('action'):
-        action = request.form.get('action')
-    elif request.args.get('action'):
-        action = request.args.get('action')
+    cursor.execute(
+        'SELECT 1 FROM report_likes WHERE user_id = ? AND report_id = ?',
+        (user_id, report_id)
+    )
+    already_liked = cursor.fetchone() is not None
 
-    if action == 'unlike':
+    if already_liked:
+        cursor.execute(
+            'DELETE FROM report_likes WHERE user_id = ? AND report_id = ?',
+            (user_id, report_id)
+        )
         cursor.execute('UPDATE reports SET likes_count = MAX(0, likes_count - 1) WHERE id = ?', (report_id,))
+        is_liked = False
     else:
+        cursor.execute(
+            'INSERT INTO report_likes (user_id, report_id) VALUES (?, ?)',
+            (user_id, report_id)
+        )
         cursor.execute('UPDATE reports SET likes_count = likes_count + 1 WHERE id = ?', (report_id,))
+        is_liked = True
 
     db.commit()
 
@@ -464,8 +647,8 @@ def like_report(report_id):
     row = cursor.fetchone()
     new_likes = row[0] if row else 0
 
-    if request.headers.get('X-Requested-With') == 'XMLHttpRequest' or request.is_json:
-        return jsonify({'success': True, 'likes': new_likes, 'action': action})
+    if is_ajax:
+        return jsonify({'success': True, 'likes': new_likes, 'liked': is_liked})
 
     return redirect(request.referrer or url_for('index'))
 
@@ -473,29 +656,52 @@ def like_report(report_id):
 # RUTA 4.5: Guardar o Desguardar un reporte
 @app.route('/reporte/<int:report_id>/guardar', methods=['POST'])
 def toggle_save_report(report_id):
-    saved_ids = [int(i) for i in session.get('saved_ids', [1, 6])]
+    is_ajax = request.headers.get('X-Requested-With') == 'XMLHttpRequest' or request.is_json
+    user_id = session.get('user_id')
 
-    if report_id in saved_ids:
-        saved_ids.remove(report_id)
+    if not user_id:
+        if is_ajax:
+            return jsonify({'success': False, 'error': 'login_required'}), 401
+        flash('Inicia sesión para guardar reportes en tus favoritos.', 'error')
+        return redirect(url_for('login', next=request.referrer or url_for('index')))
+
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute(
+        'SELECT 1 FROM saved_reports WHERE user_id = ? AND report_id = ?',
+        (user_id, report_id)
+    )
+    already_saved = cursor.fetchone() is not None
+
+    if already_saved:
+        cursor.execute(
+            'DELETE FROM saved_reports WHERE user_id = ? AND report_id = ?',
+            (user_id, report_id)
+        )
         is_saved = False
     else:
-        saved_ids.append(report_id)
+        cursor.execute(
+            'INSERT INTO saved_reports (user_id, report_id) VALUES (?, ?)',
+            (user_id, report_id)
+        )
         is_saved = True
+    db.commit()
 
-    session['saved_ids'] = saved_ids
-    session.modified = True
+    cursor.execute('SELECT COUNT(*) FROM saved_reports WHERE user_id = ?', (user_id,))
+    count = cursor.fetchone()[0]
 
-    if request.headers.get('X-Requested-With') == 'XMLHttpRequest' or request.is_json:
-        return jsonify({'success': True, 'saved': is_saved, 'count': len(saved_ids)})
+    if is_ajax:
+        return jsonify({'success': True, 'saved': is_saved, 'count': count})
 
     return redirect(request.referrer or url_for('index'))
 
 
 # RUTA 5: Publicar Nuevo Reporte (GET y POST)
 @app.route('/nuevo', methods=['GET', 'POST'])
+@login_required
 def new_report():
     if request.method == 'POST':
-        author_name = request.form.get('author_name', '').strip()
+        author_name = session['user_name']
         item_name = request.form.get('item_name', '').strip()
         status = request.form.get('status', 'PERDIDO').upper()
         category = request.form.get('category', 'Varios').strip()
@@ -503,7 +709,7 @@ def new_report():
         location = request.form.get('location', '').strip()
         date_reported_input = request.form.get('date_reported', '').strip()
 
-        if not author_name or not item_name or not description or not location:
+        if not item_name or not description or not location:
             flash('Por favor completa todos los campos obligatorios.', 'error')
             return render_template('new.html', form_data=request.form)
 
@@ -532,20 +738,13 @@ def new_report():
         db = get_db()
         cursor = db.cursor()
         cursor.execute('''
-            INSERT INTO reports 
-            (author_name, item_name, status, category, description, location, date_reported, image_filename)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        ''', (author_name, item_name, status, category, description, location, date_str, filename))
+            INSERT INTO reports
+            (user_id, author_name, item_name, status, category, description, location, date_reported, image_filename)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''', (session['user_id'], author_name, item_name, status, category, description, location, date_str, filename))
         db.commit()
 
         new_id = cursor.lastrowid
-
-        # Registrar en 'Mis reportes' de la sesión
-        my_ids = [int(i) for i in session.get('my_report_ids', [1, 6])]
-        if new_id not in my_ids:
-            my_ids.append(new_id)
-        session['my_report_ids'] = my_ids
-        session.modified = True
 
         flash('¡Reporte publicado exitosamente!', 'success')
         return redirect(url_for('report_detail', report_id=new_id))
@@ -557,6 +756,7 @@ def new_report():
 
 # RUTA 6: Editar Reporte (GET y POST)
 @app.route('/reporte/<int:report_id>/editar', methods=['GET', 'POST'])
+@login_required
 def edit_report(report_id):
     db = get_db()
     cursor = db.cursor()
@@ -569,15 +769,11 @@ def edit_report(report_id):
 
     report_dict = dict(report)
 
+    if report_dict['user_id'] != session['user_id']:
+        flash('Solo el autor original puede editar este reporte.', 'error')
+        return redirect(url_for('report_detail', report_id=report_id))
+
     if request.method == 'POST':
-        confirm_author = request.form.get('confirm_author_name', '').strip()
-        original_author = report_dict['author_name'].strip()
-
-        # Validar coincidencia de nombre de autor (sin distinguir mayúsculas/minúsculas)
-        if confirm_author.lower() != original_author.lower():
-            flash(f'El nombre asignado ("{confirm_author}") no coincide con el autor original del reporte ("{original_author}").', 'error')
-            return render_template('edit.html', report=report_dict)
-
         item_name = request.form.get('item_name', '').strip()
         status = request.form.get('status', 'PERDIDO').upper()
         category = request.form.get('category', 'Varios').strip()
@@ -613,22 +809,19 @@ def edit_report(report_id):
 
 # RUTA 7: Marcar Reporte como Resuelto
 @app.route('/reporte/<int:report_id>/resuelto', methods=['POST'])
+@login_required
 def resolve_report(report_id):
-    confirm_author = request.form.get('confirm_author_name', '').strip()
-
     db = get_db()
     cursor = db.cursor()
-    cursor.execute('SELECT author_name FROM reports WHERE id = ?', (report_id,))
+    cursor.execute('SELECT user_id FROM reports WHERE id = ?', (report_id,))
     row = cursor.fetchone()
 
     if not row:
         flash('Reporte no encontrado.', 'error')
         return redirect(url_for('index'))
 
-    original_author = row['author_name'].strip()
-
-    if confirm_author.lower() != original_author.lower():
-        flash(f'El nombre ingresado no coincide con el autor original ("{original_author}").', 'error')
+    if row['user_id'] != session['user_id']:
+        flash('Solo el autor original puede marcar este reporte como resuelto.', 'error')
         return redirect(url_for('report_detail', report_id=report_id))
 
     cursor.execute('UPDATE reports SET status = "RESUELTO" WHERE id = ?', (report_id,))
@@ -640,25 +833,23 @@ def resolve_report(report_id):
 
 # RUTA 8: Eliminar Reporte
 @app.route('/reporte/<int:report_id>/eliminar', methods=['POST'])
+@login_required
 def delete_report(report_id):
-    confirm_author = request.form.get('confirm_author_name', '').strip()
-
     db = get_db()
     cursor = db.cursor()
-    cursor.execute('SELECT author_name FROM reports WHERE id = ?', (report_id,))
+    cursor.execute('SELECT user_id FROM reports WHERE id = ?', (report_id,))
     row = cursor.fetchone()
 
     if not row:
         flash('Reporte no encontrado.', 'error')
         return redirect(url_for('index'))
 
-    original_author = row['author_name'].strip()
-
-    if confirm_author.lower() != original_author.lower():
-        flash(f'El nombre ingresado no coincide con el autor original ("{original_author}").', 'error')
+    if row['user_id'] != session['user_id']:
+        flash('Solo el autor original puede eliminar este reporte.', 'error')
         return redirect(url_for('report_detail', report_id=report_id))
 
     cursor.execute('DELETE FROM comments WHERE report_id = ?', (report_id,))
+    cursor.execute('DELETE FROM saved_reports WHERE report_id = ?', (report_id,))
     cursor.execute('DELETE FROM reports WHERE id = ?', (report_id,))
     db.commit()
 
@@ -668,37 +859,32 @@ def delete_report(report_id):
 
 # RUTA 9: Mis Reportes
 @app.route('/mis-reportes')
+@login_required
 def my_reports():
     db = get_db()
     cursor = db.cursor()
-    my_ids = [int(i) for i in session.get('my_report_ids', [1, 6])]
-
-    if not my_ids:
-        reports = []
-    else:
-        placeholders = ','.join('?' * len(my_ids))
-        cursor.execute(f'''
-            SELECT r.*, 
-                   (SELECT COUNT(*) FROM comments WHERE report_id = r.id) as comments_count
-            FROM reports r
-            WHERE r.id IN ({placeholders})
-            ORDER BY r.id DESC
-        ''', my_ids)
-        reports_rows = cursor.fetchall()
-        reports = []
-        for row in reports_rows:
-            report = dict(row)
-            cursor.execute('''
-                SELECT author_name, content, created_at 
-                FROM comments 
-                WHERE report_id = ? 
-                ORDER BY id DESC 
-                LIMIT 2
-            ''', (report['id'],))
-            recent_comments = [dict(c) for c in cursor.fetchall()]
-            recent_comments.reverse()
-            report['recent_comments'] = recent_comments
-            reports.append(report)
+    cursor.execute('''
+        SELECT r.*,
+               (SELECT COUNT(*) FROM comments WHERE report_id = r.id) as comments_count
+        FROM reports r
+        WHERE r.user_id = ?
+        ORDER BY r.id DESC
+    ''', (session['user_id'],))
+    reports_rows = cursor.fetchall()
+    reports = []
+    for row in reports_rows:
+        report = dict(row)
+        cursor.execute('''
+            SELECT author_name, content, created_at
+            FROM comments
+            WHERE report_id = ?
+            ORDER BY id DESC
+            LIMIT 2
+        ''', (report['id'],))
+        recent_comments = [dict(c) for c in cursor.fetchall()]
+        recent_comments.reverse()
+        report['recent_comments'] = recent_comments
+        reports.append(report)
 
     return render_template(
         'index.html',
@@ -714,37 +900,33 @@ def my_reports():
 
 # RUTA 10: Guardados
 @app.route('/guardados')
+@login_required
 def saved_reports():
     db = get_db()
     cursor = db.cursor()
-    s_ids = [int(i) for i in session.get('saved_ids', [1, 6])]
-
-    if not s_ids:
-        reports = []
-    else:
-        placeholders = ','.join('?' * len(s_ids))
-        cursor.execute(f'''
-            SELECT r.*, 
-                   (SELECT COUNT(*) FROM comments WHERE report_id = r.id) as comments_count
-            FROM reports r
-            WHERE r.id IN ({placeholders})
-            ORDER BY r.id DESC
-        ''', s_ids)
-        reports_rows = cursor.fetchall()
-        reports = []
-        for row in reports_rows:
-            report = dict(row)
-            cursor.execute('''
-                SELECT author_name, content, created_at 
-                FROM comments 
-                WHERE report_id = ? 
-                ORDER BY id DESC 
-                LIMIT 2
-            ''', (report['id'],))
-            recent_comments = [dict(c) for c in cursor.fetchall()]
-            recent_comments.reverse()
-            report['recent_comments'] = recent_comments
-            reports.append(report)
+    cursor.execute('''
+        SELECT r.*,
+               (SELECT COUNT(*) FROM comments WHERE report_id = r.id) as comments_count
+        FROM reports r
+        JOIN saved_reports sr ON sr.report_id = r.id
+        WHERE sr.user_id = ?
+        ORDER BY sr.created_at DESC
+    ''', (session['user_id'],))
+    reports_rows = cursor.fetchall()
+    reports = []
+    for row in reports_rows:
+        report = dict(row)
+        cursor.execute('''
+            SELECT author_name, content, created_at
+            FROM comments
+            WHERE report_id = ?
+            ORDER BY id DESC
+            LIMIT 2
+        ''', (report['id'],))
+        recent_comments = [dict(c) for c in cursor.fetchall()]
+        recent_comments.reverse()
+        report['recent_comments'] = recent_comments
+        reports.append(report)
 
     return render_template(
         'index.html',
@@ -756,38 +938,6 @@ def saved_reports():
         count_encontrados=0,
         count_activos=len(reports)
     )
-
-
-# RUTA 11: Notificaciones
-@app.route('/notificaciones')
-def notifications():
-    notifications_list = [
-        {
-            "id": 1,
-            "title": "Nuevo comentario en tu reporte",
-            "message": "Valeria R. respondió a tu publicación sobre 'Audífonos Apple AirPods Max'.",
-            "time": "Hace 15 min",
-            "unread": True,
-            "link": url_for('report_detail', report_id=6)
-        },
-        {
-            "id": 2,
-            "title": "Objeto similar reportado",
-            "message": "Se ha publicado un objeto 'Tomatodo Hydro Flask' encontrado cerca del Pabellón A.",
-            "time": "Hace 2 horas",
-            "unread": True,
-            "link": url_for('report_detail', report_id=4)
-        },
-        {
-            "id": 3,
-            "title": "Tu reporte ha recibido reacciones",
-            "message": "3 personas reaccionaron a tu publicación de 'Mochila Jansport'.",
-            "time": "Ayer",
-            "unread": False,
-            "link": url_for('report_detail', report_id=1)
-        }
-    ]
-    return render_template('notifications.html', notifications=notifications_list, current_tab='notificaciones')
 
 
 # Inicialización al arrancar

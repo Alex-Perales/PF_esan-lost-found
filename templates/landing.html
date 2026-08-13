@@ -18,7 +18,8 @@
   </section>
 
   <!-- COMO FUNCIONA -->
-  <section class="landing-section landing-section-gray">
+  <section class="landing-section landing-section-band-white">
+    <div class="landing-section-inner">
     <h2 class="landing-section-title">¿Cómo funciona?</h2>
     <div class="landing-steps">
       <div class="landing-step">
@@ -37,10 +38,12 @@
         <p>Coordina la entrega y marca el reporte como resuelto.</p>
       </div>
     </div>
+    </div>
   </section>
 
   <!-- CATEGORÍAS RÁPIDAS -->
-  <section class="landing-section landing-section-red">
+  <section class="landing-section landing-section-band-gray">
+    <div class="landing-section-inner">
     <h2 class="landing-section-title">Categorías rápidas</h2>
     <div class="landing-chips-carousel">
       <button type="button" class="chips-nav-btn chips-nav-prev" aria-label="Ver categorías anteriores">
@@ -105,17 +108,79 @@
             <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
           </svg>
         </span>
-        <span>Varios</span>
+        <span>Varios / Otros</span>
+      </a>
+      <a href="{{ url_for('index', category='Mochilas') }}" class="landing-chip" aria-hidden="true" tabindex="-1">
+        <span class="landing-chip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8V6a6 6 0 0 1 12 0v2"></path>
+            <rect x="4" y="8" width="16" height="13" rx="2"></rect>
+            <line x1="9" y1="13" x2="15" y2="13"></line>
+          </svg>
+        </span>
+        <span>Mochilas</span>
+      </a>
+      <a href="{{ url_for('index', category='Electrónica') }}" class="landing-chip" aria-hidden="true" tabindex="-1">
+        <span class="landing-chip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 11 14 9 22 21 10 13 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span>Electrónica</span>
+      </a>
+      <a href="{{ url_for('index', category='Documentos') }}" class="landing-chip" aria-hidden="true" tabindex="-1">
+        <span class="landing-chip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+        </span>
+        <span>Documentos</span>
+      </a>
+      <a href="{{ url_for('index', category='Llaves') }}" class="landing-chip" aria-hidden="true" tabindex="-1">
+        <span class="landing-chip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="15" r="4"></circle>
+            <path d="M10.65 12.35L20 3"></path>
+            <path d="M17 6l3 3"></path>
+            <path d="M14 9l3 3"></path>
+          </svg>
+        </span>
+        <span>Llaves</span>
+      </a>
+      <a href="{{ url_for('index', category='Accesorios') }}" class="landing-chip" aria-hidden="true" tabindex="-1">
+        <span class="landing-chip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41L13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+        </span>
+        <span>Accesorios</span>
+      </a>
+      <a href="{{ url_for('index', category='Varios') }}" class="landing-chip" aria-hidden="true" tabindex="-1">
+        <span class="landing-chip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+        </span>
+        <span>Varios / Otros</span>
       </a>
       </div>
       <button type="button" class="chips-nav-btn chips-nav-next" aria-label="Ver más categorías">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
     </div>
+    </div>
   </section>
 
   <!-- MISIÓN Y VISIÓN -->
-  <section class="landing-section landing-section-green">
+  <section class="landing-section landing-section-band-white">
+    <div class="landing-section-inner">
     <h2 class="landing-section-title">Misión y Visión</h2>
     <div class="landing-mv-grid">
       <div class="landing-mv-card">
@@ -128,6 +193,15 @@
         <h3>Visión</h3>
         <p>Ser la plataforma de referencia del campus ESAN para la gestión de objetos perdidos y encontrados, construyendo una comunidad más colaboradora donde ningún reporte quede sin resolver.</p>
       </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- CINTA CTA HACIA REPORTES -->
+  <section class="landing-cta-banner">
+    <div class="landing-section-inner landing-cta-inner">
+      <p class="landing-cta-text">¿Listo para encontrar lo que buscas?</p>
+      <a href="{{ url_for('index') }}" class="landing-cta-btn">Ir a Reportes</a>
     </div>
   </section>
 
@@ -143,22 +217,28 @@
     if (!track || !prevBtn || !nextBtn) return;
 
     const scrollStep = () => track.clientWidth * 0.6;
+    const setWidth = () => track.scrollWidth / 2;
 
+    // El track contiene las categorías duplicadas una vez seguidas.
+    // Al pasar la mitad, "saltamos" instantáneamente hacia atrás esa
+    // misma distancia (sin animación) para seguir en el set duplicado,
+    // que es idéntico al original: el giro nunca se ve retroceder.
     function scrollNext() {
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      if (track.scrollLeft >= maxScroll - 5) {
-        track.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        track.scrollBy({ left: scrollStep(), behavior: 'smooth' });
+      if (track.scrollLeft >= setWidth() - 2) {
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft -= setWidth();
+        track.style.scrollBehavior = '';
       }
+      track.scrollBy({ left: scrollStep(), behavior: 'smooth' });
     }
 
     function scrollPrev() {
-      if (track.scrollLeft <= 5) {
-        track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
-      } else {
-        track.scrollBy({ left: -scrollStep(), behavior: 'smooth' });
+      if (track.scrollLeft <= 2) {
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft += setWidth();
+        track.style.scrollBehavior = '';
       }
+      track.scrollBy({ left: -scrollStep(), behavior: 'smooth' });
     }
 
     let autoplayId = null;

@@ -17,29 +17,10 @@
 
   <h1 class="form-title">Editar Reporte</h1>
   <p class="form-subtitle">
-    Modifica la información de tu publicación. Recuerda ingresar tu nombre de autor original (<strong>{{ report.author_name }}</strong>) para confirmar la edición.
+    Modifica la información de tu publicación.
   </p>
 
   <form action="{{ url_for('edit_report', report_id=report.id) }}" method="POST" enctype="multipart/form-data">
-
-    <!-- Confirmación Obligatoria de Autor -->
-    <div class="form-group" style="background: #FFF1F2; padding: 1rem; border-radius: 8px; border: 1px solid #FCA5A5;">
-      <label class="form-label" for="confirm_author_name" style="color: var(--esan-dark-red);">
-        Confirmar Nombre de Autor <span class="required-star">*</span>
-      </label>
-      <input 
-        type="text" 
-        name="confirm_author_name" 
-        id="confirm_author_name" 
-        class="form-input" 
-        placeholder="Escribe exactamente: {{ report.author_name }}" 
-        value="{{ request.args.get('author_confirm', '') }}"
-        required
-      >
-      <span style="font-size: 0.78rem; color: #7F1D1D; margin-top: 0.2rem; display: block;">
-        Solo el autor original ({{ report.author_name }}) está autorizado para guardar cambios.
-      </span>
-    </div>
 
     <!-- Nombre del Objeto -->
     <div class="form-group">

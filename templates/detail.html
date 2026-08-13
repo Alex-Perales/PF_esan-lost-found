@@ -61,7 +61,7 @@
           </button>
 
           <!-- Botón de Like -->
-          <button class="btn-like btn-like-ajax" data-report-id="{{ report.id }}" style="font-size: 1rem; border: 1px solid var(--border-color); padding: 0.4rem 0.85rem;">
+          <button class="btn-like btn-like-ajax {% if report.id in liked_ids %}liked{% endif %}" data-report-id="{{ report.id }}" style="font-size: 1rem; border: 1px solid var(--border-color); padding: 0.4rem 0.85rem;" title="{% if report.id in liked_ids %}Quitar 'me interesa'{% else %}Me interesa{% endif %}">
             <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
             </svg>
@@ -115,60 +115,42 @@
       <div class="detail-description-text">{{ report.description }}</div>
 
       <!-- ACCIONES DE AUTOR (EDITAR, MARCAR RESUELTO, ELIMINAR) -->
-      <div class="author-actions-card">
-        <h4 class="author-actions-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          </svg>
-          ¿Eres el autor de esta publicación (<strong>{{ report.author_name }}</strong>)?
-        </h4>
-        <p class="author-actions-subtitle">
-          Para editar, marcar como resuelto o eliminar el reporte, ingresa tu nombre de autor a continuación para confirmar.
-        </p>
-
-        <form class="author-confirm-form" id="authorActionForm" method="POST">
-          <div class="author-input-group">
-            <input 
-              type="text" 
-              name="confirm_author_name" 
-              id="confirmAuthorName" 
-              placeholder="Escribe tu nombre (Ej. {{ report.author_name }})" 
-              required
-            >
-          </div>
+      {% if current_user and current_user.id == report.user_id %}
+        <div class="author-actions-card">
+          <h4 class="author-actions-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            Este es tu reporte
+          </h4>
+          <p class="author-actions-subtitle">
+            Como autor, puedes editarlo, marcarlo como resuelto o eliminarlo.
+          </p>
 
           <div class="author-buttons-row">
-            <button 
-              type="button" 
-              class="btn-author-action btn-author-edit" 
-              onclick="handleAuthorRedirect('{{ url_for('edit_report', report_id=report.id) }}')"
-            >
+            <a href="{{ url_for('edit_report', report_id=report.id) }}" class="btn-author-action btn-author-edit">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
               Editar reporte
-            </button>
+            </a>
 
             {% if report.status != 'RESUELTO' %}
-              <button 
-                type="button" 
-                class="btn-author-action btn-author-resolve"
-                onclick="submitAuthorAction('{{ url_for('resolve_report', report_id=report.id) }}', '¿Deseas marcar este objeto como RESUELTO?')"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Marcar como "Resuelto"
-              </button>
+              <form method="POST" action="{{ url_for('resolve_report', report_id=report.id) }}" onsubmit="return confirm('¿Deseas marcar este objeto como RESUELTO?');">
+                <button type="submit" class="btn-author-action btn-author-resolve">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Marcar como "Resuelto"
+                </button>
+              </form>
             {% endif %}
 
-            <button 
-              type="button" 
-              class="btn-author-action btn-author-delete"
-              onclick="submitAuthorAction('{{ url_for('delete_report', report_id=report.id) }}', '¿Estás seguro de que deseas ELIMINAR este reporte permanentemente?')"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-              Eliminar reporte
-            </button>
+            <form method="POST" action="{{ url_for('delete_report', report_id=report.id) }}" onsubmit="return confirm('¿Estás seguro de que deseas ELIMINAR este reporte permanentemente?');">
+              <button type="submit" class="btn-author-action btn-author-delete">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                Eliminar reporte
+              </button>
+            </form>
           </div>
-        </form>
-      </div>
+        </div>
+      {% endif %}
 
       <!-- SECCIÓN DE COMENTARIOS -->
       <section class="comments-section">
@@ -205,29 +187,34 @@
 
         <!-- Formulario de Agregar Comentario -->
         <div class="add-comment-card">
-          <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">
-            Escribir un comentario
-          </h4>
-          
-          <form action="{{ url_for('add_comment', report_id=report.id) }}" method="POST">
-            <div class="form-group">
-              <label class="form-label" for="author_name">Tu Nombre <span class="required-star">*</span></label>
-              <input type="text" name="author_name" id="author_name" class="form-input" placeholder="Ej. Juan Pérez" required>
-            </div>
+          {% if current_user %}
+            <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; color: var(--text-primary);">
+              Escribir un comentario
+            </h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">
+              Comentando como <strong style="color: var(--text-primary);">{{ current_user.name }}</strong>.
+            </p>
 
-            <div class="form-group">
-              <label class="form-label" for="content">Comentario <span class="required-star">*</span></label>
-              <textarea name="content" id="content" class="form-textarea" placeholder="Escribe tu mensaje, información sobre el objeto o detalles de contacto..." required></textarea>
-            </div>
+            <form action="{{ url_for('add_comment', report_id=report.id) }}" method="POST">
+              <div class="form-group">
+                <label class="form-label" for="content">Comentario <span class="required-star">*</span></label>
+                <textarea name="content" id="content" class="form-textarea" placeholder="Escribe tu mensaje, información sobre el objeto o detalles de contacto..." required></textarea>
+              </div>
 
-            <button type="submit" class="btn-submit-comment">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="22" y1="2" x2="11" y2="13"></line>
-                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-              </svg>
-              Comentar
-            </button>
-          </form>
+              <button type="submit" class="btn-submit-comment">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                Comentar
+              </button>
+            </form>
+          {% else %}
+            <p style="font-size: 0.9rem; color: var(--text-secondary); text-align: center; padding: 0.5rem 0;">
+              <a href="{{ url_for('login', next=request.path) }}" style="color: var(--esan-red); font-weight: 700; text-decoration: none;">Inicia sesión</a>
+              para dejar un comentario.
+            </p>
+          {% endif %}
         </div>
 
       </section>
@@ -236,31 +223,4 @@
   </article>
 
 </div>
-
-<script>
-  function submitAuthorAction(actionUrl, confirmMessage) {
-    const nameInput = document.getElementById('confirmAuthorName');
-    if (!nameInput.value.trim()) {
-      alert('Por favor escribe tu nombre en el campo de confirmación.');
-      nameInput.focus();
-      return;
-    }
-
-    if (confirm(confirmMessage)) {
-      const form = document.getElementById('authorActionForm');
-      form.action = actionUrl;
-      form.submit();
-    }
-  }
-
-  function handleAuthorRedirect(editUrl) {
-    const nameInput = document.getElementById('confirmAuthorName');
-    if (!nameInput.value.trim()) {
-      alert('Por favor escribe tu nombre en el campo de confirmación.');
-      nameInput.focus();
-      return;
-    }
-    window.location.href = editUrl + '?author_confirm=' + encodeURIComponent(nameInput.value.trim());
-  }
-</script>
 {% endblock %}
