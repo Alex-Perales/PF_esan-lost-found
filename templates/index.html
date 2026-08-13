@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Reportes - ESAN Perdidos y Encontrados{% endblock %}
+{% block title %}{{ t('title.index') }}{% endblock %}
 
 {% block content %}
 <div class="feed-layout">
@@ -12,14 +12,14 @@
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input 
-        type="text" 
-        name="q" 
-        placeholder="Buscar por nombre, descripción o ubicación..." 
+      <input
+        type="text"
+        name="q"
+        placeholder="{{ t('filters.search_placeholder') }}"
         value="{{ search_query if search_query is defined else '' }}"
         autocomplete="off"
       >
-      <button type="submit" class="filter-icon-btn" title="Buscar">
+      <button type="submit" class="filter-icon-btn" title="{{ t('filters.search_btn_title') }}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -31,16 +31,16 @@
     <div class="three-filters-row">
       <!-- 1. Categoría -->
       <div class="filter-select-group">
-        <label for="filter-category" class="filter-label">Categoría</label>
+        <label for="filter-category" class="filter-label">{{ t('filters.category_label') }}</label>
         <div class="filter-select-wrapper">
           <select name="category" id="filter-category" class="filter-select" onchange="this.form.submit()">
-            <option value="todas" {% if not current_category or current_category == 'todas' %}selected{% endif %}>Todas las categorías</option>
-            <option value="Electrónica" {% if current_category == 'Electrónica' %}selected{% endif %}>Electrónica</option>
-            <option value="Mochilas" {% if current_category == 'Mochilas' %}selected{% endif %}>Mochilas</option>
-            <option value="Documentos" {% if current_category == 'Documentos' %}selected{% endif %}>Documentos</option>
-            <option value="Llaves" {% if current_category == 'Llaves' %}selected{% endif %}>Llaves</option>
-            <option value="Accesorios" {% if current_category == 'Accesorios' %}selected{% endif %}>Accesorios</option>
-            <option value="Varios" {% if current_category == 'Varios' %}selected{% endif %}>Varios / Otros</option>
+            <option value="todas" {% if not current_category or current_category == 'todas' %}selected{% endif %}>{{ t('filters.category_all') }}</option>
+            <option value="Electrónica" {% if current_category == 'Electrónica' %}selected{% endif %}>{{ t('cat.electronics') }}</option>
+            <option value="Mochilas" {% if current_category == 'Mochilas' %}selected{% endif %}>{{ t('cat.backpacks') }}</option>
+            <option value="Documentos" {% if current_category == 'Documentos' %}selected{% endif %}>{{ t('cat.documents') }}</option>
+            <option value="Llaves" {% if current_category == 'Llaves' %}selected{% endif %}>{{ t('cat.keys') }}</option>
+            <option value="Accesorios" {% if current_category == 'Accesorios' %}selected{% endif %}>{{ t('cat.accessories') }}</option>
+            <option value="Varios" {% if current_category == 'Varios' %}selected{% endif %}>{{ t('cat.misc') }}</option>
           </select>
           <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="6 9 12 15 18 9"></polyline>
@@ -50,13 +50,13 @@
 
       <!-- 2. Fecha -->
       <div class="filter-select-group">
-        <label for="filter-fecha" class="filter-label">Fecha</label>
+        <label for="filter-fecha" class="filter-label">{{ t('filters.date_label') }}</label>
         <div class="filter-select-wrapper">
           <select name="fecha" id="filter-fecha" class="filter-select" onchange="this.form.submit()">
-            <option value="todas" {% if not current_fecha or current_fecha == 'todas' %}selected{% endif %}>Todas las fechas</option>
-            <option value="hoy" {% if current_fecha == 'hoy' %}selected{% endif %}>Hoy</option>
-            <option value="semana" {% if current_fecha == 'semana' %}selected{% endif %}>Últimos 7 días</option>
-            <option value="mes" {% if current_fecha == 'mes' %}selected{% endif %}>Este mes</option>
+            <option value="todas" {% if not current_fecha or current_fecha == 'todas' %}selected{% endif %}>{{ t('filters.date_all') }}</option>
+            <option value="hoy" {% if current_fecha == 'hoy' %}selected{% endif %}>{{ t('filters.date_today') }}</option>
+            <option value="semana" {% if current_fecha == 'semana' %}selected{% endif %}>{{ t('filters.date_week') }}</option>
+            <option value="mes" {% if current_fecha == 'mes' %}selected{% endif %}>{{ t('filters.date_month') }}</option>
           </select>
           <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="6 9 12 15 18 9"></polyline>
@@ -66,11 +66,11 @@
 
       <!-- 3. Orden -->
       <div class="filter-select-group">
-        <label for="filter-orden" class="filter-label">Orden</label>
+        <label for="filter-orden" class="filter-label">{{ t('filters.order_label') }}</label>
         <div class="filter-select-wrapper">
           <select name="orden" id="filter-orden" class="filter-select" onchange="this.form.submit()">
-            <option value="recientes" {% if not current_orden or current_orden == 'recientes' %}selected{% endif %}>Más recientes</option>
-            <option value="antiguos" {% if current_orden == 'antiguos' %}selected{% endif %}>Más antiguos</option>
+            <option value="recientes" {% if not current_orden or current_orden == 'recientes' %}selected{% endif %}>{{ t('filters.order_recent') }}</option>
+            <option value="antiguos" {% if current_orden == 'antiguos' %}selected{% endif %}>{{ t('filters.order_oldest') }}</option>
           </select>
           <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="6 9 12 15 18 9"></polyline>
@@ -84,28 +84,28 @@
   <div class="section-title-row">
     <h2 class="section-main-heading">
       {% if current_tab == 'mis_reportes' %}
-        Mis reportes
+        {{ t('section.my_reports') }}
       {% elif current_tab == 'guardados' %}
-        Reportes guardados
+        {{ t('section.saved_reports') }}
       {% else %}
-        Reportes
+        {{ t('section.reports') }}
       {% endif %}
     </h2>
     <div class="status-filter-pills">
-      <a href="{{ url_for('index', tab='todos', category=current_category, fecha=current_fecha, orden=current_orden, q=search_query) }}" 
-         class="status-pill-btn {% if not current_tab or current_tab == 'todos' %}active{% endif %}">Todos</a>
-      <a href="{{ url_for('index', tab='perdidos', category=current_category, fecha=current_fecha, orden=current_orden, q=search_query) }}" 
-         class="status-pill-btn {% if current_tab == 'perdidos' %}active{% endif %}">Perdido</a>
-      <a href="{{ url_for('index', tab='encontrados', category=current_category, fecha=current_fecha, orden=current_orden, q=search_query) }}" 
-         class="status-pill-btn {% if current_tab == 'encontrados' %}active{% endif %}">Encontrado</a>
+      <a href="{{ url_for('index', tab='todos', category=current_category, fecha=current_fecha, orden=current_orden, q=search_query) }}"
+         class="status-pill-btn {% if not current_tab or current_tab == 'todos' %}active{% endif %}">{{ t('tabs.all') }}</a>
+      <a href="{{ url_for('index', tab='perdidos', category=current_category, fecha=current_fecha, orden=current_orden, q=search_query) }}"
+         class="status-pill-btn {% if current_tab == 'perdidos' %}active{% endif %}">{{ t('tabs.lost') }}</a>
+      <a href="{{ url_for('index', tab='encontrados', category=current_category, fecha=current_fecha, orden=current_orden, q=search_query) }}"
+         class="status-pill-btn {% if current_tab == 'encontrados' %}active{% endif %}">{{ t('tabs.found') }}</a>
     </div>
   </div>
 
   <!-- MOSTRAR TÉRMINO DE BÚSQUEDA SI EXISTE -->
   {% if search_query %}
     <div style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-secondary);">
-      Resultados para: <strong style="color: var(--text-primary);">"{{ search_query }}"</strong>
-      <a href="{{ url_for('index', tab=current_tab) }}" style="margin-left: 0.5rem; color: var(--esan-red); font-size: 0.85rem; text-decoration: underline;">Limpiar</a>
+      {{ t('search.results_for') }} <strong style="color: var(--text-primary);">"{{ search_query }}"</strong>
+      <a href="{{ url_for('index', tab=current_tab) }}" style="margin-left: 0.5rem; color: var(--esan-red); font-size: 0.85rem; text-decoration: underline;">{{ t('search.clear') }}</a>
     </div>
   {% endif %}
 
@@ -139,11 +139,11 @@
               <div class="card-top-title-row">
                 <div class="badge-and-title">
                   {% if report.status == 'PERDIDO' %}
-                    <span class="badge-pill badge-perdido-pill">PERDIDO</span>
+                    <span class="badge-pill badge-perdido-pill">{{ t('badge.lost') }}</span>
                   {% elif report.status == 'ENCONTRADO' %}
-                    <span class="badge-pill badge-encontrado-pill">ENCONTRADO</span>
+                    <span class="badge-pill badge-encontrado-pill">{{ t('badge.found') }}</span>
                   {% else %}
-                    <span class="badge-pill badge-resuelto-pill">RESUELTO</span>
+                    <span class="badge-pill badge-resuelto-pill">{{ t('badge.resolved') }}</span>
                   {% endif %}
 
                   <h3 class="item-title-text">
@@ -152,7 +152,7 @@
                 </div>
 
                 <!-- Ícono de Guardar / Bookmark -->
-                <button type="button" class="btn-bookmark-corner btn-bookmark-ajax {% if report.id in saved_ids %}is-saved{% endif %}" data-report-id="{{ report.id }}" title="{% if report.id in saved_ids %}Guardado en tus favoritos (Guardados){% else %}Guardar en Guardados{% endif %}">
+                <button type="button" class="btn-bookmark-corner btn-bookmark-ajax {% if report.id in saved_ids %}is-saved{% endif %}" data-report-id="{{ report.id }}" title="{% if report.id in saved_ids %}{{ t('card.saved_title') }}{% else %}{{ t('card.save_title') }}{% endif %}">
                   <svg viewBox="0 0 24 24" fill="{% if report.id in saved_ids %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="2">
                     <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
                   </svg>
@@ -185,21 +185,21 @@
               <!-- Barra de Reacciones e Interacción -->
               <div class="card-reactions-bar">
                 <div class="reactions-counters">
-                  <button class="btn-heart-like btn-like-ajax {% if report.id in liked_ids %}liked{% endif %}" data-report-id="{{ report.id }}" title="{% if report.id in liked_ids %}Quitar 'me interesa'{% else %}Me interesa{% endif %}">
+                  <button class="btn-heart-like btn-like-ajax {% if report.id in liked_ids %}liked{% endif %}" data-report-id="{{ report.id }}" title="{% if report.id in liked_ids %}{{ t('card.unlike_title') }}{% else %}{{ t('card.like_title') }}{% endif %}">
                     <svg viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                     </svg>
                     <span class="like-count">{{ report.likes_count }}</span>
                   </button>
 
-                  <button type="button" class="btn-comments-toggle toggle-comments-btn" data-target="comments-box-{{ report.id }}" title="Ver / Ocultar comentarios">
+                  <button type="button" class="btn-comments-toggle toggle-comments-btn" data-target="comments-box-{{ report.id }}" title="{{ t('card.comments_toggle_title') }}">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                     </svg>
                     <span>{{ report.comments_count }}</span>
                   </button>
 
-                  <button type="button" class="btn-bookmark-save btn-bookmark-ajax {% if report.id in saved_ids %}is-saved{% endif %}" data-report-id="{{ report.id }}" title="{% if report.id in saved_ids %}Guardado en tus favoritos (Guardados){% else %}Guardar en Guardados{% endif %}">
+                  <button type="button" class="btn-bookmark-save btn-bookmark-ajax {% if report.id in saved_ids %}is-saved{% endif %}" data-report-id="{{ report.id }}" title="{% if report.id in saved_ids %}{{ t('card.saved_title') }}{% else %}{{ t('card.save_title') }}{% endif %}">
                     <svg viewBox="0 0 24 24" fill="{% if report.id in saved_ids %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="2">
                       <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
                     </svg>
@@ -207,7 +207,7 @@
                 </div>
 
                 <button type="button" class="btn-responder-link toggle-comments-btn" data-target="comments-box-{{ report.id }}">
-                  Responder
+                  {{ t('card.reply_btn') }}
                 </button>
               </div>
 
@@ -227,7 +227,7 @@
                   <line x1="16" y1="13" x2="8" y2="13"></line>
                   <line x1="16" y1="17" x2="8" y2="17"></line>
                 </svg>
-                <span>Descripción del reporte</span>
+                <span>{{ t('card.desc_label') }}</span>
               </div>
               <p class="inline-desc-text">{{ report.description }}</p>
             </div>
@@ -237,7 +237,7 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
               </svg>
-              <span>Comentarios actuales ({{ report.comments_count }})</span>
+              <span>{{ t('card.comments_current') }} ({{ report.comments_count }})</span>
             </div>
 
             {% if report.recent_comments %}
@@ -267,12 +267,12 @@
 
               {% if report.comments_count > 2 %}
                 <a href="{{ url_for('report_detail', report_id=report.id) }}" class="more-comments-red-link">
-                  Ver {{ report.comments_count - 2 }} comentarios más en la página de detalle →
+                  {{ t('card.more_comments_prefix') }} {{ report.comments_count - 2 }} {{ t('card.more_comments_suffix') }}
                 </a>
               {% endif %}
             {% else %}
               <div style="font-size: 0.8rem; color: #6B7280; padding: 0.2rem 0;">
-                Aún no hay comentarios. ¡Sé el primero en responder!
+                {{ t('card.no_comments') }}
               </div>
             {% endif %}
 
@@ -282,7 +282,7 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                 </svg>
-                <span>Responder a este reporte</span>
+                <span>{{ t('card.reply_section_title') }}</span>
               </div>
 
               {% if current_user %}
@@ -290,7 +290,7 @@
                   <textarea
                     name="content"
                     id="reply-textarea-{{ report.id }}"
-                    placeholder="Escribe tu respuesta o información sobre el objeto..."
+                    placeholder="{{ t('card.reply_placeholder') }}"
                     rows="2"
                     required
                     class="inline-reply-textarea"
@@ -298,21 +298,21 @@
 
                   <div class="inline-reply-footer">
                     <a href="{{ url_for('report_detail', report_id=report.id) }}" class="inline-view-detail-link">
-                      Ver reporte completo →
+                      {{ t('card.view_full_report') }}
                     </a>
                     <button type="submit" class="btn-submit-reply-red">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <line x1="22" y1="2" x2="11" y2="13"></line>
                         <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                       </svg>
-                      Comentar
+                      {{ t('card.comment_btn') }}
                     </button>
                   </div>
                 </form>
               {% else %}
                 <p style="font-size: 0.85rem; color: var(--text-secondary); padding: 0.4rem 0;">
-                  <a href="{{ url_for('login', next=request.path) }}" style="color: var(--esan-red); font-weight: 700; text-decoration: none;">Inicia sesión</a>
-                  para comentar.
+                  <a href="{{ url_for('login', next=request.path) }}" style="color: var(--esan-red); font-weight: 700; text-decoration: none;">{{ t('auth.login_link') }}</a>
+                  {{ t('auth.login_to_comment') }}
                 </p>
               {% endif %}
             </div>
@@ -344,25 +344,25 @@
       </div>
       <h3 class="empty-title">
         {% if current_tab == 'guardados' %}
-          No tienes reportes guardados
+          {{ t('empty.saved_title') }}
         {% elif current_tab == 'mis_reportes' %}
-          Aún no has publicado ningún reporte
+          {{ t('empty.my_reports_title') }}
         {% else %}
-          No se encontraron objetos
+          {{ t('empty.default_title') }}
         {% endif %}
       </h3>
       <p class="empty-subtitle">
         {% if current_tab == 'guardados' %}
-          Haz clic en el ícono de marcador (Guardar) en cualquier reporte para guardarlo aquí y tenerlo a la mano.
+          {{ t('empty.saved_subtitle') }}
         {% elif current_tab == 'mis_reportes' %}
-          Cuando publiques un nuevo reporte sobre un objeto perdido o encontrado, aparecerá automáticamente aquí.
+          {{ t('empty.my_reports_subtitle') }}
         {% else %}
-          No hay reportes que coincidan con la búsqueda o filtro seleccionado.
+          {{ t('empty.default_subtitle') }}
         {% endif %}
       </p>
       {% if current_tab == 'guardados' or current_tab == 'mis_reportes' %}
         <div style="margin-top: 1rem;">
-          <a href="{{ url_for('index') }}" class="see-all-link" style="background: var(--esan-red); color: white; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: 700;">Explorar reportes en el Inicio</a>
+          <a href="{{ url_for('index') }}" class="see-all-link" style="background: var(--esan-red); color: white; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: 700;">{{ t('empty.explore_btn') }}</a>
         </div>
       {% endif %}
     </div>

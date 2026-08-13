@@ -1,6 +1,6 @@
-# ESAN Perdidos y Encontrados 🌲
+# ESANrecover 🌲
 
-**ESAN Perdidos y Encontrados** es una aplicación web comunitaria para alumnos, docentes y personal administrativo de la **Universidad ESAN**. Permite reportar, buscar y comentar sobre objetos perdidos o encontrados en las instalaciones del campus de manera rápida, transparente e intuitiva.
+**ESANrecover** es una aplicación web comunitaria para alumnos, docentes y personal administrativo de la **Universidad ESAN**. Permite reportar, buscar y comentar sobre objetos perdidos o encontrados en las instalaciones del campus de manera rápida, transparente e intuitiva.
 
 ---
 
@@ -32,9 +32,9 @@
 ## 📁 Estructura del Proyecto
 
 ```text
-PF_esan-lost-found/
+PF_VibeCoding_ESANrecover/
 ├── app.py                  # Aplicación Flask: rutas, autenticación, base de datos SQLite y lógica
-├── esan_lost_found.db      # Base de datos SQLite (se genera y siembra sola al arrancar)
+├── esanrecover.db          # Base de datos SQLite (se genera y siembra sola al arrancar)
 ├── requirements.txt        # Dependencias de Python (Flask, Werkzeug)
 ├── README.md               # Documentación e instrucciones
 ├── static/
@@ -67,8 +67,8 @@ PF_esan-lost-found/
 ### Pasos
 1. Clonar este repositorio:
    ```bash
-   git clone https://github.com/Alex-Perales/PF_esan-lost-found.git
-   cd PF_esan-lost-found
+   git clone https://github.com/Alex-Perales/PF_VibeCoding_ESANrecover.git
+   cd PF_VibeCoding_ESANrecover
    ```
 2. Crear e iniciar un entorno virtual (opcional pero recomendado):
    ```bash
@@ -102,13 +102,13 @@ Sigue estos pasos para publicar la aplicación de manera gratuita en [PythonAnyw
 2. **Clonar el repositorio:**
    Abre una consola **Bash** desde el Dashboard y ejecuta:
    ```bash
-   git clone https://github.com/Alex-Perales/PF_esan-lost-found.git
+   git clone https://github.com/Alex-Perales/PF_VibeCoding_ESANrecover.git
    ```
 
 3. **Crear el entorno virtual e instalar dependencias:**
    ```bash
-   mkvirtualenv --python=/usr/bin/python3.10 esan-env
-   pip install -r PF_esan-lost-found/requirements.txt
+   mkvirtualenv --python=/usr/bin/python3.10 esanrecover-env
+   pip install -r PF_VibeCoding_ESANrecover/requirements.txt
    ```
    (Puedes usar `/usr/bin/python3.13` si esa versión está disponible en tu cuenta; ambas funcionan.)
 
@@ -119,8 +119,8 @@ Sigue estos pasos para publicar la aplicación de manera gratuita en [PythonAnyw
 
 5. **Configurar la ruta del proyecto y el virtualenv:**
    En la página de configuración de la Web App, haz clic sobre cada valor para editarlo:
-   - **Source code:** `/home/tuusuario/PF_esan-lost-found`
-   - **Virtualenv:** `/home/tuusuario/.virtualenvs/esan-env`
+   - **Source code:** `/home/tuusuario/PF_VibeCoding_ESANrecover`
+   - **Virtualenv:** `/home/tuusuario/.virtualenvs/esanrecover-env`
 
    > ⚠️ Es fácil dejar el texto literal "tuusuario" sin reemplazar — si ves "This directory does not exist" o "No virtualenv detected", revisa que hayas puesto tu usuario real ahí.
 
@@ -129,7 +129,7 @@ Sigue estos pasos para publicar la aplicación de manera gratuita en [PythonAnyw
    ```python
    import sys
 
-   project_home = '/home/tuusuario/PF_esan-lost-found'
+   project_home = '/home/tuusuario/PF_VibeCoding_ESANrecover'
    if project_home not in sys.path:
        sys.path.insert(0, project_home)
 
@@ -139,7 +139,7 @@ Sigue estos pasos para publicar la aplicación de manera gratuita en [PythonAnyw
 7. **(Opcional) Servir archivos estáticos directo:**
    En la sección **Static files**, agrega:
    - URL: `/static/`
-   - Directory: `/home/tuusuario/PF_esan-lost-found/static/`
+   - Directory: `/home/tuusuario/PF_VibeCoding_ESANrecover/static/`
 
 8. **Recargar:**
    Presiona el botón verde **Reload** arriba de la página Web.
@@ -148,7 +148,7 @@ Sigue estos pasos para publicar la aplicación de manera gratuita en [PythonAnyw
 
 ### Actualizar la app después de hacer cambios
 ```bash
-cd PF_esan-lost-found
+cd PF_VibeCoding_ESANrecover
 git pull
 ```
 y luego el botón **Reload** en la pestaña Web.

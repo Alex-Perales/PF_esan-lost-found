@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Editar Reporte - {{ report.item_name }}{% endblock %}
+{% block title %}{{ t('title.edit_report') }}{{ report.item_name }}{% endblock %}
 
 {% block content %}
 <div class="form-container-card">
@@ -11,13 +11,13 @@
         <line x1="19" y1="12" x2="5" y2="12"></line>
         <polyline points="12 19 5 12 12 5"></polyline>
       </svg>
-      Volver al detalle del reporte
+      {{ t('edit.back_to_detail') }}
     </a>
   </div>
 
-  <h1 class="form-title">Editar Reporte</h1>
+  <h1 class="form-title">{{ t('edit.title') }}</h1>
   <p class="form-subtitle">
-    Modifica la información de tu publicación.
+    {{ t('edit.subtitle') }}
   </p>
 
   <form action="{{ url_for('edit_report', report_id=report.id) }}" method="POST" enctype="multipart/form-data">
@@ -25,13 +25,13 @@
     <!-- Nombre del Objeto -->
     <div class="form-group">
       <label class="form-label" for="item_name">
-        Nombre del Objeto <span class="required-star">*</span>
+        {{ t('form.item_name_label') }} <span class="required-star">*</span>
       </label>
-      <input 
-        type="text" 
-        name="item_name" 
-        id="item_name" 
-        class="form-input" 
+      <input
+        type="text"
+        name="item_name"
+        id="item_name"
+        class="form-input"
         value="{{ report.item_name }}"
         required
       >
@@ -41,24 +41,24 @@
     <div class="form-grid-2">
       <div class="form-group">
         <label class="form-label" for="status">
-          Estado del Objeto <span class="required-star">*</span>
+          {{ t('form.status_label') }} <span class="required-star">*</span>
         </label>
         <select name="status" id="status" class="form-select" required>
-          <option value="PERDIDO" {% if report.status == 'PERDIDO' %}selected{% endif %}>PERDIDO</option>
-          <option value="ENCONTRADO" {% if report.status == 'ENCONTRADO' %}selected{% endif %}>ENCONTRADO</option>
-          <option value="RESUELTO" {% if report.status == 'RESUELTO' %}selected{% endif %}>RESUELTO</option>
+          <option value="PERDIDO" {% if report.status == 'PERDIDO' %}selected{% endif %}>{{ t('badge.lost') }}</option>
+          <option value="ENCONTRADO" {% if report.status == 'ENCONTRADO' %}selected{% endif %}>{{ t('badge.found') }}</option>
+          <option value="RESUELTO" {% if report.status == 'RESUELTO' %}selected{% endif %}>{{ t('badge.resolved') }}</option>
         </select>
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="category">Categoría</label>
+        <label class="form-label" for="category">{{ t('filters.category_label') }}</label>
         <select name="category" id="category" class="form-select">
-          <option value="Electrónica" {% if report.category == 'Electrónica' %}selected{% endif %}>Electrónica / Cuerdas / Cargadores</option>
-          <option value="Mochilas" {% if report.category == 'Mochilas' %}selected{% endif %}>Mochilas / Bolsos / Maletines</option>
-          <option value="Documentos" {% if report.category == 'Documentos' %}selected{% endif %}>Documentos / Carnets / Billeteras</option>
-          <option value="Llaves" {% if report.category == 'Llaves' %}selected{% endif %}>Llaves / Llaveros</option>
-          <option value="Accesorios" {% if report.category == 'Accesorios' %}selected{% endif %}>Accesorios / Tomatodos / Prendas</option>
-          <option value="Varios" {% if report.category == 'Varios' %}selected{% endif %}>Varios / Otros</option>
+          <option value="Electrónica" {% if report.category == 'Electrónica' %}selected{% endif %}>{{ t('cat.electronics_full') }}</option>
+          <option value="Mochilas" {% if report.category == 'Mochilas' %}selected{% endif %}>{{ t('cat.backpacks_full') }}</option>
+          <option value="Documentos" {% if report.category == 'Documentos' %}selected{% endif %}>{{ t('cat.documents_full') }}</option>
+          <option value="Llaves" {% if report.category == 'Llaves' %}selected{% endif %}>{{ t('cat.keys_full') }}</option>
+          <option value="Accesorios" {% if report.category == 'Accesorios' %}selected{% endif %}>{{ t('cat.accessories_full') }}</option>
+          <option value="Varios" {% if report.category == 'Varios' %}selected{% endif %}>{{ t('cat.misc') }}</option>
         </select>
       </div>
     </div>
@@ -66,13 +66,13 @@
     <!-- Ubicación -->
     <div class="form-group">
       <label class="form-label" for="location">
-        Ubicación en el Campus ESAN <span class="required-star">*</span>
+        {{ t('form.location_label') }} <span class="required-star">*</span>
       </label>
-      <input 
-        type="text" 
-        name="location" 
-        id="location" 
-        class="form-input" 
+      <input
+        type="text"
+        name="location"
+        id="location"
+        class="form-input"
         value="{{ report.location }}"
         required
       >
@@ -81,13 +81,13 @@
     <!-- Descripción Detallada -->
     <div class="form-group">
       <label class="form-label" for="description">
-        Descripción del Objeto <span class="required-star">*</span>
+        {{ t('form.description_label') }} <span class="required-star">*</span>
       </label>
-      <textarea 
-        name="description" 
-        id="description" 
-        class="form-textarea" 
-        style="min-height: 120px;" 
+      <textarea
+        name="description"
+        id="description"
+        class="form-textarea"
+        style="min-height: 120px;"
         required
       >{{ report.description }}</textarea>
     </div>
@@ -95,22 +95,22 @@
     <!-- Cambiar Imagen -->
     <div class="form-group">
       <label class="form-label" for="image">
-        Actualizar Fotografía (Opcional)
+        {{ t('edit.photo_label') }}
       </label>
       {% if report.image_filename %}
         <div style="margin-bottom: 0.5rem; font-size: 0.82rem; color: var(--text-secondary);">
-          Imagen actual registrada: <strong>{{ report.image_filename }}</strong>
+          {{ t('edit.current_image_label') }} <strong>{{ report.image_filename }}</strong>
         </div>
       {% endif %}
-      <input 
-        type="file" 
-        name="image" 
-        id="image" 
-        class="form-input" 
+      <input
+        type="file"
+        name="image"
+        id="image"
+        class="form-input"
         accept="image/png, image/jpeg, image/webp"
       >
       <span style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">
-        Si seleccionas una nueva imagen, reemplazará a la foto actual.
+        {{ t('edit.photo_replace_note') }}
       </span>
     </div>
 
@@ -119,7 +119,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
-        Guardar Cambios
+        {{ t('edit.save_btn') }}
       </button>
     </div>
 

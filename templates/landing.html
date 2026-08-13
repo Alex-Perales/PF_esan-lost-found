@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}ESAN Perdidos y Encontrados - Inicio{% endblock %}
+{% block title %}{{ t('title.landing') }}{% endblock %}
 
 {% block content %}
 <div class="landing-page">
@@ -8,11 +8,11 @@
   <!-- HERO -->
   <section class="landing-hero" style="background-image: url('{{ url_for('static', filename='hero-bg.jpg') }}');">
     <div class="landing-hero-inner">
-      <h1 class="landing-hero-title">Encuentra lo que perdiste, ayuda a otros a encontrar lo suyo</h1>
-      <p class="landing-hero-subtitle">La plataforma comunitaria de objetos perdidos y encontrados de la Universidad ESAN.</p>
+      <h1 class="landing-hero-title">{{ t('landing.hero_title') }}</h1>
+      <p class="landing-hero-subtitle">{{ t('landing.hero_subtitle') }}</p>
       <div class="landing-hero-actions">
-        <a href="{{ url_for('index') }}" class="landing-btn landing-btn-primary">Ver reportes</a>
-        <a href="{{ url_for('new_report') }}" class="landing-btn landing-btn-secondary">Publicar reporte</a>
+        <a href="{{ url_for('index') }}" class="landing-btn landing-btn-primary">{{ t('landing.hero_btn_reports') }}</a>
+        <a href="{{ url_for('new_report') }}" class="landing-btn landing-btn-secondary">{{ t('landing.hero_btn_publish') }}</a>
       </div>
     </div>
   </section>
@@ -20,22 +20,22 @@
   <!-- COMO FUNCIONA -->
   <section class="landing-section landing-section-band-white">
     <div class="landing-section-inner">
-    <h2 class="landing-section-title">¿Cómo funciona?</h2>
+    <h2 class="landing-section-title">{{ t('landing.how_title') }}</h2>
     <div class="landing-steps">
       <div class="landing-step">
-        <img class="landing-step-img" src="{{ url_for('static', filename='step-reportalo.jpg') }}" alt="Reporta el objeto perdido o encontrado">
-        <h3>1. Repórtalo</h3>
-        <p>Publica el objeto que perdiste o encontraste con una foto y su ubicación.</p>
+        <img class="landing-step-img" src="{{ url_for('static', filename='step-reportalo.jpg') }}" alt="{{ t('landing.step1_title') }}">
+        <h3>{{ t('landing.step1_title') }}</h3>
+        <p>{{ t('landing.step1_text') }}</p>
       </div>
       <div class="landing-step">
-        <img class="landing-step-img" src="{{ url_for('static', filename='step-comunidad.jpg') }}" alt="La comunidad ESAN colabora buscando el objeto">
-        <h3>2. La comunidad lo busca</h3>
-        <p>Estudiantes y personal comentan con pistas para ayudar a encontrarlo.</p>
+        <img class="landing-step-img" src="{{ url_for('static', filename='step-comunidad.jpg') }}" alt="{{ t('landing.step2_title') }}">
+        <h3>{{ t('landing.step2_title') }}</h3>
+        <p>{{ t('landing.step2_text') }}</p>
       </div>
       <div class="landing-step">
-        <img class="landing-step-img" src="{{ url_for('static', filename='step-recuperalo.jpg') }}" alt="Recupera tu objeto perdido">
-        <h3>3. Recupéralo</h3>
-        <p>Coordina la entrega y marca el reporte como resuelto.</p>
+        <img class="landing-step-img" src="{{ url_for('static', filename='step-recuperalo.jpg') }}" alt="{{ t('landing.step3_title') }}">
+        <h3>{{ t('landing.step3_title') }}</h3>
+        <p>{{ t('landing.step3_text') }}</p>
       </div>
     </div>
     </div>
@@ -44,9 +44,9 @@
   <!-- CATEGORÍAS RÁPIDAS -->
   <section class="landing-section landing-section-band-gray">
     <div class="landing-section-inner">
-    <h2 class="landing-section-title">Categorías rápidas</h2>
+    <h2 class="landing-section-title">{{ t('landing.categories_title') }}</h2>
     <div class="landing-chips-carousel">
-      <button type="button" class="chips-nav-btn chips-nav-prev" aria-label="Ver categorías anteriores">
+      <button type="button" class="chips-nav-btn chips-nav-prev" aria-label="{{ t('landing.categories_prev_aria') }}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
       <div class="landing-chips" id="landing-chips-track">
@@ -58,7 +58,7 @@
             <line x1="9" y1="13" x2="15" y2="13"></line>
           </svg>
         </span>
-        <span>Mochilas</span>
+        <span>{{ t('cat.backpacks') }}</span>
       </a>
       <a href="{{ url_for('index', category='Electrónica') }}" class="landing-chip">
         <span class="landing-chip-icon">
@@ -66,7 +66,7 @@
             <polygon points="13 2 3 14 11 14 9 22 21 10 13 10 13 2"></polygon>
           </svg>
         </span>
-        <span>Electrónica</span>
+        <span>{{ t('cat.electronics') }}</span>
       </a>
       <a href="{{ url_for('index', category='Documentos') }}" class="landing-chip">
         <span class="landing-chip-icon">
@@ -77,7 +77,7 @@
             <line x1="16" y1="17" x2="8" y2="17"></line>
           </svg>
         </span>
-        <span>Documentos</span>
+        <span>{{ t('cat.documents') }}</span>
       </a>
       <a href="{{ url_for('index', category='Llaves') }}" class="landing-chip">
         <span class="landing-chip-icon">
@@ -88,7 +88,7 @@
             <path d="M14 9l3 3"></path>
           </svg>
         </span>
-        <span>Llaves</span>
+        <span>{{ t('cat.keys') }}</span>
       </a>
       <a href="{{ url_for('index', category='Accesorios') }}" class="landing-chip">
         <span class="landing-chip-icon">
@@ -97,7 +97,7 @@
             <line x1="7" y1="7" x2="7.01" y2="7"></line>
           </svg>
         </span>
-        <span>Accesorios</span>
+        <span>{{ t('cat.accessories') }}</span>
       </a>
       <a href="{{ url_for('index', category='Varios') }}" class="landing-chip">
         <span class="landing-chip-icon">
@@ -108,7 +108,7 @@
             <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
           </svg>
         </span>
-        <span>Varios / Otros</span>
+        <span>{{ t('cat.misc') }}</span>
       </a>
       <a href="{{ url_for('index', category='Mochilas') }}" class="landing-chip" aria-hidden="true" tabindex="-1">
         <span class="landing-chip-icon">
@@ -118,7 +118,7 @@
             <line x1="9" y1="13" x2="15" y2="13"></line>
           </svg>
         </span>
-        <span>Mochilas</span>
+        <span>{{ t('cat.backpacks') }}</span>
       </a>
       <a href="{{ url_for('index', category='Electrónica') }}" class="landing-chip" aria-hidden="true" tabindex="-1">
         <span class="landing-chip-icon">
@@ -126,7 +126,7 @@
             <polygon points="13 2 3 14 11 14 9 22 21 10 13 10 13 2"></polygon>
           </svg>
         </span>
-        <span>Electrónica</span>
+        <span>{{ t('cat.electronics') }}</span>
       </a>
       <a href="{{ url_for('index', category='Documentos') }}" class="landing-chip" aria-hidden="true" tabindex="-1">
         <span class="landing-chip-icon">
@@ -137,7 +137,7 @@
             <line x1="16" y1="17" x2="8" y2="17"></line>
           </svg>
         </span>
-        <span>Documentos</span>
+        <span>{{ t('cat.documents') }}</span>
       </a>
       <a href="{{ url_for('index', category='Llaves') }}" class="landing-chip" aria-hidden="true" tabindex="-1">
         <span class="landing-chip-icon">
@@ -148,7 +148,7 @@
             <path d="M14 9l3 3"></path>
           </svg>
         </span>
-        <span>Llaves</span>
+        <span>{{ t('cat.keys') }}</span>
       </a>
       <a href="{{ url_for('index', category='Accesorios') }}" class="landing-chip" aria-hidden="true" tabindex="-1">
         <span class="landing-chip-icon">
@@ -157,7 +157,7 @@
             <line x1="7" y1="7" x2="7.01" y2="7"></line>
           </svg>
         </span>
-        <span>Accesorios</span>
+        <span>{{ t('cat.accessories') }}</span>
       </a>
       <a href="{{ url_for('index', category='Varios') }}" class="landing-chip" aria-hidden="true" tabindex="-1">
         <span class="landing-chip-icon">
@@ -168,10 +168,10 @@
             <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
           </svg>
         </span>
-        <span>Varios / Otros</span>
+        <span>{{ t('cat.misc') }}</span>
       </a>
       </div>
-      <button type="button" class="chips-nav-btn chips-nav-next" aria-label="Ver más categorías">
+      <button type="button" class="chips-nav-btn chips-nav-next" aria-label="{{ t('landing.categories_next_aria') }}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
     </div>
@@ -181,17 +181,17 @@
   <!-- MISIÓN Y VISIÓN -->
   <section class="landing-section landing-section-band-white">
     <div class="landing-section-inner">
-    <h2 class="landing-section-title">Misión y Visión</h2>
+    <h2 class="landing-section-title">{{ t('landing.mv_title') }}</h2>
     <div class="landing-mv-grid">
       <div class="landing-mv-card">
-        <img class="landing-mv-img" src="{{ url_for('static', filename='mv-mision.avif') }}" alt="Misión: reunión de colaboración">
-        <h3>Misión</h3>
-        <p>Conectar a la comunidad ESAN para que cada objeto perdido encuentre su camino de regreso, facilitando un canal rápido, transparente y confiable entre alumnos, docentes y personal administrativo.</p>
+        <img class="landing-mv-img" src="{{ url_for('static', filename='mv-mision.avif') }}" alt="{{ t('landing.mission_title') }}">
+        <h3>{{ t('landing.mission_title') }}</h3>
+        <p>{{ t('landing.mission_text') }}</p>
       </div>
       <div class="landing-mv-card">
-        <img class="landing-mv-img" src="{{ url_for('static', filename='mv-vision.jpg') }}" alt="Visión: binoculares mirando hacia el horizonte">
-        <h3>Visión</h3>
-        <p>Ser la plataforma de referencia del campus ESAN para la gestión de objetos perdidos y encontrados, construyendo una comunidad más colaboradora donde ningún reporte quede sin resolver.</p>
+        <img class="landing-mv-img" src="{{ url_for('static', filename='mv-vision.jpg') }}" alt="{{ t('landing.vision_title') }}">
+        <h3>{{ t('landing.vision_title') }}</h3>
+        <p>{{ t('landing.vision_text') }}</p>
       </div>
     </div>
     </div>
@@ -200,8 +200,8 @@
   <!-- CINTA CTA HACIA REPORTES -->
   <section class="landing-cta-banner">
     <div class="landing-section-inner landing-cta-inner">
-      <p class="landing-cta-text">¿Listo para encontrar lo que buscas?</p>
-      <a href="{{ url_for('index') }}" class="landing-cta-btn">Ir a Reportes</a>
+      <p class="landing-cta-text">{{ t('landing.cta_text') }}</p>
+      <a href="{{ url_for('index') }}" class="landing-cta-btn">{{ t('landing.cta_btn') }}</a>
     </div>
   </section>
 

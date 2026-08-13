@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Crear cuenta - ESAN Perdidos y Encontrados{% endblock %}
+{% block title %}{{ t('title.register') }}{% endblock %}
 
 {% block content %}
 <div class="auth-page">
@@ -11,40 +11,40 @@
         <line x1="19" y1="12" x2="5" y2="12"></line>
         <polyline points="12 19 5 12 12 5"></polyline>
       </svg>
-      Volver a Reportes
+      {{ t('auth.back_to_reports') }}
     </a>
   </div>
 
   <div class="auth-page-center">
     <div class="form-container-card">
 
-  <h1 class="form-title">Crear cuenta</h1>
+  <h1 class="form-title">{{ t('auth.register') }}</h1>
   <p class="form-subtitle">
-    Regístrate con tu nombre y correo para publicar reportes y guardar tus favoritos.
+    {{ t('auth.register_subtitle') }}
   </p>
 
   <form action="{{ url_for('register') }}" method="POST">
     <div class="form-group">
-      <label class="form-label" for="name">Nombre completo <span class="required-star">*</span></label>
+      <label class="form-label" for="name">{{ t('auth.name_label') }} <span class="required-star">*</span></label>
       <input
         type="text"
         name="name"
         id="name"
         class="form-input"
-        placeholder="Ej. Valeria Rodríguez"
+        placeholder="{{ t('auth.name_placeholder') }}"
         value="{{ form_data.name if form_data.name is defined else '' }}"
         required
       >
     </div>
 
     <div class="form-group">
-      <label class="form-label" for="email">Correo <span class="required-star">*</span></label>
+      <label class="form-label" for="email">{{ t('auth.email_label') }} <span class="required-star">*</span></label>
       <input
         type="email"
         name="email"
         id="email"
         class="form-input"
-        placeholder="Ej. valeria.rodriguez@esan.edu.pe"
+        placeholder="{{ t('auth.email_placeholder') }}"
         value="{{ form_data.email if form_data.email is defined else '' }}"
         required
       >
@@ -52,26 +52,26 @@
 
     <div class="form-grid-2">
       <div class="form-group">
-        <label class="form-label" for="password">Contraseña <span class="required-star">*</span></label>
+        <label class="form-label" for="password">{{ t('auth.password_label') }} <span class="required-star">*</span></label>
         <input
           type="password"
           name="password"
           id="password"
           class="form-input"
-          placeholder="Mínimo 6 caracteres"
+          placeholder="{{ t('auth.password_min_placeholder') }}"
           minlength="6"
           required
         >
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="confirm_password">Confirmar contraseña <span class="required-star">*</span></label>
+        <label class="form-label" for="confirm_password">{{ t('auth.confirm_password_label') }} <span class="required-star">*</span></label>
         <input
           type="password"
           name="confirm_password"
           id="confirm_password"
           class="form-input"
-          placeholder="Repite la contraseña"
+          placeholder="{{ t('auth.confirm_password_placeholder') }}"
           minlength="6"
           required
         >
@@ -84,13 +84,13 @@
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
-        Crear cuenta
+        {{ t('auth.register') }}
       </button>
     </div>
   </form>
 
   <p style="margin-top: 1.25rem; font-size: 0.88rem; color: var(--text-secondary); text-align: center;">
-    ¿Ya tienes cuenta? <a href="{{ url_for('login') }}" style="color: var(--esan-red); font-weight: 700; text-decoration: none;">Inicia sesión</a>
+    {{ t('auth.have_account') }} <a href="{{ url_for('login') }}" style="color: var(--esan-red); font-weight: 700; text-decoration: none;">{{ t('auth.login') }}</a>
   </p>
 
     </div>

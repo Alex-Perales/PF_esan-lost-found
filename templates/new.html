@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Publicar Nuevo Reporte - ESAN Perdidos y Encontrados{% endblock %}
+{% block title %}{{ t('title.new_report') }}{% endblock %}
 
 {% block content %}
 <div class="form-container-card">
@@ -11,17 +11,17 @@
         <line x1="19" y1="12" x2="5" y2="12"></line>
         <polyline points="12 19 5 12 12 5"></polyline>
       </svg>
-      Volver al feed principal
+      {{ t('nav.back_to_feed') }}
     </a>
   </div>
 
-  <h1 class="form-title">Publicar Nuevo Reporte</h1>
+  <h1 class="form-title">{{ t('new.title') }}</h1>
   <p class="form-subtitle">
-    Ayuda a la comunidad de la Universidad ESAN a encontrar u organizar objetos perdidos y encontrados en el campus.
+    {{ t('new.subtitle') }}
   </p>
 
   <p style="margin: -0.5rem 0 1.25rem 0; font-size: 0.85rem; color: var(--text-secondary);">
-    Publicando como <strong style="color: var(--text-primary);">{{ current_user.name }}</strong>.
+    {{ t('new.posting_as') }} <strong style="color: var(--text-primary);">{{ current_user.name }}</strong>.
   </p>
 
   <form action="{{ url_for('new_report') }}" method="POST" enctype="multipart/form-data">
@@ -29,14 +29,14 @@
     <!-- Nombre del Objeto -->
     <div class="form-group">
       <label class="form-label" for="item_name">
-        Nombre del Objeto <span class="required-star">*</span>
+        {{ t('form.item_name_label') }} <span class="required-star">*</span>
       </label>
       <input
         type="text"
         name="item_name"
         id="item_name"
         class="form-input"
-        placeholder="Ej. Mochila negra Jansport"
+        placeholder="{{ t('form.item_name_placeholder') }}"
         value="{{ form_data.item_name if form_data.item_name is defined else '' }}"
         required
       >
@@ -46,23 +46,23 @@
     <div class="form-grid-2">
       <div class="form-group">
         <label class="form-label" for="status">
-          Estado del Objeto <span class="required-star">*</span>
+          {{ t('form.status_label') }} <span class="required-star">*</span>
         </label>
         <select name="status" id="status" class="form-select" required>
-          <option value="PERDIDO" {% if form_data.status == 'PERDIDO' %}selected{% endif %}>PERDIDO (Busco este objeto)</option>
-          <option value="ENCONTRADO" {% if form_data.status == 'ENCONTRADO' %}selected{% endif %}>ENCONTRADO (Encontré este objeto)</option>
+          <option value="PERDIDO" {% if form_data.status == 'PERDIDO' %}selected{% endif %}>{{ t('form.status_lost_option') }}</option>
+          <option value="ENCONTRADO" {% if form_data.status == 'ENCONTRADO' %}selected{% endif %}>{{ t('form.status_found_option') }}</option>
         </select>
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="category">Categoría</label>
+        <label class="form-label" for="category">{{ t('filters.category_label') }}</label>
         <select name="category" id="category" class="form-select">
-          <option value="Electrónica">Electrónica / Cuerdas / Cargadores</option>
-          <option value="Mochilas">Mochilas / Bolsos / Maletines</option>
-          <option value="Documentos">Documentos / Carnets / Billeteras</option>
-          <option value="Llaves">Llaves / Llaveros</option>
-          <option value="Accesorios">Accesorios / Tomatodos / Prendas</option>
-          <option value="Varios" selected>Varios / Otros</option>
+          <option value="Electrónica">{{ t('cat.electronics_full') }}</option>
+          <option value="Mochilas">{{ t('cat.backpacks_full') }}</option>
+          <option value="Documentos">{{ t('cat.documents_full') }}</option>
+          <option value="Llaves">{{ t('cat.keys_full') }}</option>
+          <option value="Accesorios">{{ t('cat.accessories_full') }}</option>
+          <option value="Varios" selected>{{ t('cat.misc') }}</option>
         </select>
       </div>
     </div>
@@ -71,26 +71,26 @@
     <div class="form-grid-2">
       <div class="form-group">
         <label class="form-label" for="location">
-          Ubicación en el Campus ESAN <span class="required-star">*</span>
+          {{ t('form.location_label') }} <span class="required-star">*</span>
         </label>
-        <input 
-          type="text" 
-          name="location" 
-          id="location" 
-          class="form-input" 
-          placeholder="Ej. Biblioteca 2do piso, Aula B-203, Cafetería..." 
+        <input
+          type="text"
+          name="location"
+          id="location"
+          class="form-input"
+          placeholder="{{ t('form.location_placeholder') }}"
           value="{{ form_data.location if form_data.location is defined else '' }}"
           required
         >
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="date_reported">Fecha del suceso</label>
-        <input 
-          type="date" 
-          name="date_reported" 
-          id="date_reported" 
-          class="form-input" 
+        <label class="form-label" for="date_reported">{{ t('form.date_label') }}</label>
+        <input
+          type="date"
+          name="date_reported"
+          id="date_reported"
+          class="form-input"
           value="{{ today_date if today_date is defined else '' }}"
         >
       </div>
@@ -99,14 +99,14 @@
     <!-- Descripción Detallada -->
     <div class="form-group">
       <label class="form-label" for="description">
-        Descripción del Objeto <span class="required-star">*</span>
+        {{ t('form.description_label') }} <span class="required-star">*</span>
       </label>
-      <textarea 
-        name="description" 
-        id="description" 
-        class="form-textarea" 
-        style="min-height: 120px;" 
-        placeholder="Describe las características principales: marca, color, detalles distintivos, llaveros, estado..." 
+      <textarea
+        name="description"
+        id="description"
+        class="form-textarea"
+        style="min-height: 120px;"
+        placeholder="{{ t('form.description_placeholder') }}"
         required
       >{{ form_data.description if form_data.description is defined else '' }}</textarea>
     </div>
@@ -114,17 +114,17 @@
     <!-- Subir Imagen -->
     <div class="form-group">
       <label class="form-label" for="image">
-        Fotografía del Objeto (Opcional)
+        {{ t('form.photo_label') }}
       </label>
-      <input 
-        type="file" 
-        name="image" 
-        id="image" 
-        class="form-input" 
+      <input
+        type="file"
+        name="image"
+        id="image"
+        class="form-input"
         accept="image/png, image/jpeg, image/webp"
       >
       <span style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">
-        Formatos soportados: JPG, PNG, WEBP. Tamaño máximo: 2MB.
+        {{ t('form.photo_formats') }}
       </span>
     </div>
 
@@ -134,7 +134,7 @@
           <line x1="12" y1="5" x2="12" y2="19"></line>
           <line x1="5" y1="12" x2="19" y2="12"></line>
         </svg>
-        Publicar Reporte
+        {{ t('form.publish_btn') }}
       </button>
     </div>
 

@@ -14,7 +14,10 @@
   --text-secondary: #64748B;
   --text-muted: #94A3B8;
   --border-color: #E2E8F0;
-  
+  --surface-subtle: #F3F4F6;
+  --hover-bg: #F1F5F9;
+  color-scheme: light;
+
   /* Estados */
   --status-perdido-bg: #FEE2E2;
   --status-perdido-text: #991B1B;
@@ -2820,5 +2823,497 @@ a {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
   }
+}
+
+/* ==========================================================================
+   BOTÓN DE PERFIL (PIE DEL MENÚ) Y MODAL DE PERFIL
+   ========================================================================== */
+
+.drawer-footer-profile-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: none;
+  border: none;
+  padding: 0.4rem 0.35rem;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+
+.drawer-footer-profile-btn:hover {
+  background: var(--hover-bg);
+}
+
+.drawer-footer-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--esan-red);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.drawer-footer-avatar-guest {
+  background: var(--esan-light-red);
+  color: var(--esan-red);
+}
+
+.drawer-footer-avatar-guest svg {
+  width: 18px;
+  height: 18px;
+}
+
+.drawer-footer-profile-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.drawer-footer-profile-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drawer-footer-profile-email {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 320px;
+  max-width: 90vw;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 10000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -48%) scale(0.96);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+  overflow: hidden;
+}
+
+.profile-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.profile-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.profile-modal-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.profile-modal-close {
+  background: var(--surface-subtle);
+  border: none;
+  color: var(--text-secondary);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.profile-modal-close:hover {
+  background: var(--esan-light-red);
+  color: var(--esan-red);
+}
+
+.profile-modal-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.profile-modal-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.profile-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.profile-info-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+}
+
+.profile-info-value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.profile-section-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.theme-option-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.theme-option-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.theme-option-btn:hover {
+  border-color: var(--esan-red);
+  color: var(--esan-red);
+}
+
+.theme-option-btn.active {
+  background: var(--esan-light-red);
+  border-color: var(--esan-red);
+  color: var(--esan-red);
+}
+
+.drawer-lang-switch {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.drawer-lang-form {
+  flex: 1;
+}
+
+.drawer-lang-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.5rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.drawer-lang-btn:hover {
+  border-color: var(--esan-red);
+  color: var(--esan-red);
+}
+
+.drawer-lang-btn.active {
+  background: var(--esan-light-red);
+  border-color: var(--esan-red);
+  color: var(--esan-red);
+}
+
+.profile-logout-form {
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+}
+
+.btn-profile-logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--surface-subtle);
+  color: var(--esan-dark-red);
+  border: none;
+  padding: 0.65rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-profile-logout svg {
+  width: 17px;
+  height: 17px;
+}
+
+.btn-profile-logout:hover {
+  background: var(--esan-light-red);
+  color: var(--esan-red);
+}
+
+/* ==========================================================================
+   MODO OSCURO (DARK THEME)
+   ========================================================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-main: #12161C;
+  --card-bg: #1B212B;
+  --text-primary: #EDF1F5;
+  --text-secondary: #9AA5B1;
+  --text-muted: #6B7684;
+  --border-color: #2B3340;
+  --surface-subtle: #222933;
+  --hover-bg: #262E3A;
+  --esan-light-red: #33161C;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.45), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+
+  --status-perdido-bg: rgba(220, 38, 38, 0.16);
+  --status-perdido-text: #FCA5A5;
+  --status-perdido-border: rgba(252, 165, 165, 0.35);
+
+  --status-encontrado-bg: rgba(5, 150, 105, 0.18);
+  --status-encontrado-text: #6EE7B7;
+  --status-encontrado-border: rgba(110, 231, 183, 0.35);
+
+  --status-resuelto-bg: rgba(255, 255, 255, 0.06);
+  --status-resuelto-text: #94A3B8;
+  --status-resuelto-border: rgba(255, 255, 255, 0.14);
+}
+
+/* La cabecera, el drawer-header, el footer y las bandas de la landing con
+   fondo de imagen se mantienen con el rojo/negro institucional en ambos
+   temas; solo se oscurecen las superficies de contenido. */
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: var(--text-muted);
+}
+
+:root[data-theme="dark"] .search-bar-card,
+:root[data-theme="dark"] .filter-select,
+:root[data-theme="dark"] .status-pill-btn.active,
+:root[data-theme="dark"] .side-drawer,
+:root[data-theme="dark"] .inline-desc-box,
+:root[data-theme="dark"] .inline-reply-box,
+:root[data-theme="dark"] .mini-comment-body,
+:root[data-theme="dark"] .add-comment-card,
+:root[data-theme="dark"] .landing-section-band-white {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .section-main-heading,
+:root[data-theme="dark"] .item-title-text,
+:root[data-theme="dark"] .comment-author-name,
+:root[data-theme="dark"] .inline-desc-header,
+:root[data-theme="dark"] .inline-reply-header,
+:root[data-theme="dark"] .drawer-nav-item,
+:root[data-theme="dark"] .drawer-nav-item:hover {
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .filter-icon-btn,
+:root[data-theme="dark"] .filter-label,
+:root[data-theme="dark"] .select-chevron,
+:root[data-theme="dark"] .status-pill-btn,
+:root[data-theme="dark"] .card-meta-item,
+:root[data-theme="dark"] .card-meta-item svg,
+:root[data-theme="dark"] .card-snippet,
+:root[data-theme="dark"] .reactions-counters,
+:root[data-theme="dark"] .btn-comments-toggle,
+:root[data-theme="dark"] .btn-bookmark-save,
+:root[data-theme="dark"] .comment-text-line,
+:root[data-theme="dark"] .comment-body-text,
+:root[data-theme="dark"] .inline-desc-text,
+:root[data-theme="dark"] .inline-comments-section-title,
+:root[data-theme="dark"] .inline-view-detail-link,
+:root[data-theme="dark"] .card-description,
+:root[data-theme="dark"] .btn-like,
+:root[data-theme="dark"] .mini-comment-text,
+:root[data-theme="dark"] .detail-description-text,
+:root[data-theme="dark"] .comment-content-text,
+:root[data-theme="dark"] .drawer-icon-box {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .search-icon-svg,
+:root[data-theme="dark"] .no-thumb-placeholder,
+:root[data-theme="dark"] .btn-heart-like,
+:root[data-theme="dark"] .btn-bookmark-corner,
+:root[data-theme="dark"] .comment-time-stamp,
+:root[data-theme="dark"] .drawer-section-label {
+  color: var(--text-muted);
+}
+
+:root[data-theme="dark"] .card-thumb-wrapper,
+:root[data-theme="dark"] .card-image-wrapper,
+:root[data-theme="dark"] .category-tag,
+:root[data-theme="dark"] .comment-card,
+:root[data-theme="dark"] .card-comments-preview,
+:root[data-theme="dark"] .detail-meta-grid,
+:root[data-theme="dark"] .location-chip,
+:root[data-theme="dark"] .card-comments-box,
+:root[data-theme="dark"] .landing-section-band-gray,
+:root[data-theme="dark"] .badge-resuelto-pill {
+  background-color: var(--surface-subtle);
+}
+
+:root[data-theme="dark"] .status-filter-pills {
+  background-color: var(--surface-subtle);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .card-actions-bar {
+  border-top-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .btn-comments-toggle:hover,
+:root[data-theme="dark"] .btn-comments-toggle.active-toggle,
+:root[data-theme="dark"] .btn-bookmark-save:hover,
+:root[data-theme="dark"] .drawer-nav-item:hover {
+  background-color: var(--hover-bg);
+}
+
+:root[data-theme="dark"] .filter-select:hover,
+:root[data-theme="dark"] .report-card:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+:root[data-theme="dark"] .btn-bookmark-corner:hover,
+:root[data-theme="dark"] .btn-like:hover,
+:root[data-theme="dark"] .btn-like.liked,
+:root[data-theme="dark"] .btn-like.is-liked,
+:root[data-theme="dark"] .drawer-nav-item.active {
+  background-color: rgba(200, 16, 46, 0.18);
+}
+
+:root[data-theme="dark"] .author-actions-card {
+  background-color: rgba(200, 16, 46, 0.12);
+  border-color: rgba(252, 165, 165, 0.35);
+}
+
+:root[data-theme="dark"] .author-actions-subtitle {
+  color: #FCA5A5;
+}
+
+:root[data-theme="dark"] .tab-badge {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme="dark"] .user-avatar-circle {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .avatar-female {
+  background-color: rgba(219, 39, 119, 0.22);
+  color: #F9A8D4;
+}
+
+:root[data-theme="dark"] .avatar-male {
+  background-color: rgba(2, 132, 199, 0.22);
+  color: #7DD3FC;
+}
+
+:root[data-theme="dark"] .alert-success {
+  background-color: rgba(5, 150, 105, 0.18);
+  color: #6EE7B7;
+  border-color: rgba(110, 231, 183, 0.35);
+}
+
+:root[data-theme="dark"] .alert-error {
+  background-color: rgba(220, 38, 38, 0.18);
+  color: #FCA5A5;
+  border-color: rgba(252, 165, 165, 0.35);
+}
+
+:root[data-theme="dark"] .alert-info {
+  background-color: rgba(2, 132, 199, 0.18);
+  color: #7DD3FC;
+  border-color: rgba(125, 211, 252, 0.35);
+}
+
+:root[data-theme="dark"] .badge-perdido-pill {
+  background-color: rgba(220, 38, 38, 0.18);
+  color: #FCA5A5;
+}
+
+:root[data-theme="dark"] .badge-encontrado-pill {
+  background-color: rgba(5, 150, 105, 0.2);
+  color: #6EE7B7;
+}
+
+:root[data-theme="dark"] .landing-hero {
+  background-color: #0F172A;
+}
+
+:root[data-theme="dark"] .btn-profile-logout {
+  color: #FCA5A5;
 }
 
