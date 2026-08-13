@@ -113,8 +113,8 @@
   {% if reports %}
     <div class="reports-list">
       {% for report in reports %}
-        <div class="report-card">
-          
+        <div class="report-card" data-href="{{ url_for('report_detail', report_id=report.id) }}">
+
           <div class="card-mobile-grid">
             
             <!-- Imagen del Objeto (Miniatura Cuadrada) -->

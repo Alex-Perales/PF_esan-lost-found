@@ -561,6 +561,16 @@
         });
       });
 
+      // Al hacer clic en cualquier parte de una tarjeta de reporte (fuera de
+      // botones, enlaces o del panel de comentarios) se abre su detalle.
+      document.querySelectorAll('.report-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a, button, input, textarea, select, label, .card-comments-box')) return;
+          const href = card.getAttribute('data-href');
+          if (href) window.location.href = href;
+        });
+      });
+
       // Manejo interactivo de "me interesa" (likes), con estado real por usuario
       document.querySelectorAll('.btn-like-ajax').forEach(button => {
         button.addEventListener('click', async (e) => {
